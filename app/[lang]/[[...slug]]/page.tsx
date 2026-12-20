@@ -33,9 +33,9 @@ function routeFor(lang: Locale, slug?: ServiceSlug) {
   return `/${lang}${slug ? `/${slug}` : ""}`;
 }
 
-export function generateStaticParams() {
+export function generateStaticParams(): Array<{ lang: Locale; slug: string[] }> {
   return locales.flatMap((lang) => [
-    { lang },
+    { lang, slug: [] },
     ...serviceSlugs.map((slug) => ({ lang, slug: [slug] })),
   ]);
 }
