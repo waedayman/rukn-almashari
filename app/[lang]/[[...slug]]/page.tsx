@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { QuoteRequestForm } from "@/app/components/quote-request-form";
 import { SiteFrame } from "@/app/components/site";
 import {
   contactDetails,
   homeContent,
   labels,
+  managerNames,
   serviceContent,
   serviceImages,
   serviceNames,
@@ -59,8 +61,8 @@ export async function generateMetadata({
   const description = service
     ? service.description
     : lang === "ar"
-      ? "حلول متكاملة لتصميم وإنشاء وتوريد وتركيب وصيانة وتشغيل المسابح والساونا والجاكوزي والنوافير وتنسيق المواقع في الرياض."
-      : "Integrated design, construction, supply, installation, maintenance and operation for pools, saunas, jacuzzis, fountains and landscaping in Riyadh.";
+      ? "حلول متكاملة للمسابح والساونا وغرف البخار والجاكوزي والنوافير والحدائق والصيانة والتجديد والمعدات وقطع الغيار في الرياض."
+      : "Integrated services for pools, sauna and steam rooms, jacuzzis, fountains, landscaping, maintenance, renovation, equipment and spare parts in Riyadh.";
   const path = routeFor(lang, currentSlug);
   const alternatePath = routeFor(lang === "ar" ? "en" : "ar", currentSlug);
   const image = currentSlug ? serviceImages[currentSlug] : serviceImages["swimming-pools"];
@@ -152,11 +154,9 @@ function HomePage({ lang }: { lang: Locale }) {
           <div className="hero-actions">
             <a
               className="button button-light"
-              href={contactDetails.whatsappHref}
-              target="_blank"
-              rel="noreferrer"
+              href="#quote"
             >
-              {copy.whatsapp}
+              {copy.quote}
               <span aria-hidden="true">↗</span>
             </a>
             <Link className="text-link text-link-light" href="#services">
@@ -170,7 +170,7 @@ function HomePage({ lang }: { lang: Locale }) {
           RIYADH, SAUDI ARABIA
         </div>
         <div className="hero-bottom-line page-width">
-          <span>01 — 05</span>
+          <span>01 — 07</span>
           <span>{copy.imageNote}</span>
         </div>
       </section>
@@ -288,21 +288,52 @@ function HomePage({ lang }: { lang: Locale }) {
         </div>
       </section>
 
+      <section className="projects-section section-pad" id="projects">
+        <div className="page-width">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">{copy.projectsEyebrow}</p>
+              <h2>{copy.projectsTitle}</h2>
+            </div>
+          </div>
+          <div className="coming-soon-card">
+            <span className="coming-soon-index">01</span>
+            <p>{copy.projectsMessage}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="catalogues-section section-pad" id="catalogues">
+        <div className="page-width">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">{copy.cataloguesEyebrow}</p>
+              <h2>{copy.cataloguesTitle}</h2>
+            </div>
+          </div>
+          <div className="coming-soon-card">
+            <span className="coming-soon-index">02</span>
+            <p>{copy.cataloguesMessage}</p>
+          </div>
+        </div>
+      </section>
+
       <section className="contact-cta-banner">
         <div className="page-width contact-cta-banner-inner">
           <div>
             <p className="eyebrow eyebrow-light">{content.ctaEyebrow}</p>
             <h2>{content.ctaTitle}</h2>
           </div>
-          <a
-            className="button button-light"
-            href={contactDetails.whatsappHref}
-            target="_blank"
-            rel="noreferrer"
-          >
+          <Link className="button button-light" href="#quote">
             {content.ctaButton}
             <span aria-hidden="true">↗</span>
-          </a>
+          </Link>
+        </div>
+      </section>
+
+      <section className="quote-section section-pad" id="quote">
+        <div className="page-width">
+          <QuoteRequestForm lang={lang} />
         </div>
       </section>
 
@@ -338,7 +369,7 @@ function HomePage({ lang }: { lang: Locale }) {
             </div>
             <div className="manager-line">
               <span>{copy.manager}</span>
-              <strong>Abdulrahman Omar Salehiya</strong>
+              <strong>{managerNames[lang]}</strong>
             </div>
           </div>
           <div className="map-panel">
@@ -398,15 +429,10 @@ function ServicePage({
           <p className="eyebrow eyebrow-light">{service.eyebrow}</p>
           <h1>{service.title}</h1>
           <p>{service.introduction}</p>
-          <a
-            className="button button-light"
-            href={contactDetails.whatsappHref}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {copy.whatsapp}
+          <Link className="button button-light" href={`/${lang}#quote`}>
+            {copy.quote}
             <span aria-hidden="true">↗</span>
-          </a>
+          </Link>
         </div>
         <span className="service-hero-disclaimer">{copy.imageNote}</span>
       </section>
@@ -477,15 +503,10 @@ function ServicePage({
                 : "Have a project in mind?"}
             </h2>
           </div>
-          <a
-            className="button button-light"
-            href={contactDetails.whatsappHref}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {copy.whatsapp}
+          <Link className="button button-light" href={`/${lang}#quote`}>
+            {copy.quote}
             <span aria-hidden="true">↗</span>
-          </a>
+          </Link>
         </div>
       </section>
     </main>

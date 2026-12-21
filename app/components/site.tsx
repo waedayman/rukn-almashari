@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import {
   contactDetails,
   labels,
+  managerNames,
   serviceNames,
   serviceSlugs,
   type Locale,
@@ -23,6 +24,7 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
   const copy = labels[lang];
   const otherLang: Locale = lang === "ar" ? "en" : "ar";
   const homeHref = `/${lang}`;
+  const quoteHref = `${homeHref}#quote`;
 
   return (
     <header className="site-header">
@@ -51,16 +53,30 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
           <Link className="nav-link" href={`${homeHref}#about`}>
             {copy.about}
           </Link>
-          {serviceSlugs.map((slug) => (
-            <Link
-              className={currentSlug === slug ? "nav-link active" : "nav-link"}
-              href={serviceHref(lang, slug)}
-              key={slug}
-              aria-current={currentSlug === slug ? "page" : undefined}
-            >
-              {serviceNames[lang][slug]}
-            </Link>
-          ))}
+          <details className="services-dropdown">
+            <summary className="nav-link">
+              {copy.services}
+              <span aria-hidden="true">⌄</span>
+            </summary>
+            <div className="services-dropdown-menu">
+              {serviceSlugs.map((slug) => (
+                <Link
+                  className={currentSlug === slug ? "active" : undefined}
+                  href={serviceHref(lang, slug)}
+                  key={slug}
+                  aria-current={currentSlug === slug ? "page" : undefined}
+                >
+                  {serviceNames[lang][slug]}
+                </Link>
+              ))}
+            </div>
+          </details>
+          <Link className="nav-link" href={`${homeHref}#projects`}>
+            {copy.projects}
+          </Link>
+          <Link className="nav-link" href={`${homeHref}#catalogues`}>
+            {copy.catalogues}
+          </Link>
           <Link className="nav-link" href={`${homeHref}#contact`}>
             {copy.contact}
           </Link>
@@ -75,14 +91,9 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
           >
             {copy.language}
           </Link>
-          <a
-            className="button button-small button-light"
-            href={contactDetails.whatsappHref}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {copy.whatsapp}
-          </a>
+          <Link className="button button-small button-light" href={quoteHref}>
+            {copy.quote}
+          </Link>
         </div>
 
         <details className="mobile-menu">
@@ -95,12 +106,20 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
           </summary>
           <nav className="mobile-nav" aria-label={copy.navServices}>
             <Link href={homeHref}>{copy.home}</Link>
-            {serviceSlugs.map((slug) => (
-              <Link href={serviceHref(lang, slug)} key={slug}>
-                {serviceNames[lang][slug]}
-              </Link>
-            ))}
+            <details className="mobile-services-dropdown">
+              <summary>{copy.services}</summary>
+              <div>
+                {serviceSlugs.map((slug) => (
+                  <Link href={serviceHref(lang, slug)} key={slug}>
+                    {serviceNames[lang][slug]}
+                  </Link>
+                ))}
+              </div>
+            </details>
             <Link href={`${homeHref}#about`}>{copy.about}</Link>
+            <Link href={`${homeHref}#projects`}>{copy.projects}</Link>
+            <Link href={`${homeHref}#catalogues`}>{copy.catalogues}</Link>
+            <Link href={quoteHref}>{copy.quote}</Link>
             <Link href={`${homeHref}#contact`}>{copy.contact}</Link>
             <Link href={`/${otherLang}${currentSlug ? `/${currentSlug}` : ""}`}>
               {copy.language}
@@ -171,7 +190,7 @@ export function SiteFooter({ lang }: SiteProps) {
         <div className="footer-column legal-column">
           <h2>{copy.legal}</h2>
           <p>
-            <span>{copy.manager}:</span> Abdulrahman Omar Salehiya
+            <span>{copy.manager}:</span> {managerNames[lang]}
           </p>
           <p>
             <span>{copy.commercialRegistration}:</span> 7050076301

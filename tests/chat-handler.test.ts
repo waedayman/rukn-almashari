@@ -151,10 +151,12 @@ test("honors explicit language switches and uses conversation context for ambigu
 test("keeps verified services, experience, and contact details in the model instructions", () => {
   for (const service of [
     "swimming pools",
-    "sauna",
+    "sauna and steam rooms",
     "jacuzzi and spa",
-    "water fountains",
-    "landscaping",
+    "fountains and water features",
+    "landscaping and outdoor work",
+    "maintenance and renovation",
+    "equipment, accessories and spare parts",
     "maintenance and operation",
     "spare parts",
   ]) {
@@ -166,7 +168,7 @@ test("keeps verified services, experience, and contact details in the model inst
     "13325",
     "7050076301",
     "313005417500003",
-    "Abdulrahman Omar Salehiya",
+    "Abdelrahman Omar Salheya",
   ]) {
     assert.ok(COMPANY_SYSTEM_INSTRUCTION.includes(detail));
   }
