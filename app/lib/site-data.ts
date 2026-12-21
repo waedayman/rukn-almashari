@@ -18,13 +18,13 @@ export const serviceSlugs = [
 export type ServiceSlug = (typeof serviceSlugs)[number];
 
 export const serviceImages: Record<ServiceSlug, string> = {
-  "swimming-pools": "/images/services/swimming-pools.jpg",
-  sauna: "/images/services/sauna.jpg",
-  "jacuzzi-spa": "/images/services/jacuzzi-spa.jpg",
-  "water-fountains": "/images/services/water-fountains.jpg",
-  landscaping: "/images/services/landscaping.jpg",
-  "maintenance-renovation": "/images/services/swimming-pools.jpg",
-  "equipment-spare-parts": "/images/services/sauna.jpg",
+  "swimming-pools": "/images/services/swimming-pools.webp",
+  sauna: "/images/services/sauna.webp",
+  "jacuzzi-spa": "/images/services/jacuzzi-hydrotherapy.webp",
+  "water-fountains": "/images/services/waterfall-feature.webp",
+  landscaping: "/images/services/landscaping.webp",
+  "maintenance-renovation": "/images/services/pump-servicing.webp",
+  "equipment-spare-parts": "/images/services/water-heating-equipment.webp",
 };
 
 export const labels = {
@@ -36,16 +36,17 @@ export const labels = {
     navServices: "مجالات العمل",
     about: "من نحن",
     contact: "تواصل معنا",
-    quote: "طلب عرض سعر",
-    projects: "المشاريع",
+    chatAssistant: "تحدث مع مساعدنا الذكي",
+    projects: "الأعمال السابقة",
     catalogues: "الكتالوجات",
     language: "English",
     languageLabel: "عرض الموقع باللغة الإنجليزية",
     menu: "القائمة",
     closeMenu: "إغلاق القائمة",
     explore: "اكتشف الخدمة",
+    relatedServices: "استكشف مجالات أخرى",
     learnMore: "اعرف المزيد",
-    reference: "صورة مرجعية",
+    reference: "صور توضيحية",
     call: "اتصل بنا",
     email: "البريد الإلكتروني",
     whatsapp: "واتساب",
@@ -62,8 +63,8 @@ export const labels = {
     footerTagline: "حلول متكاملة للمياه والعافية والمساحات الخارجية.",
     copyright: "جميع الحقوق محفوظة.",
     backHome: "العودة إلى الرئيسية",
-    imageNote: "صور مرجعية توضيحية وليست لمشاريع منفذة من الشركة.",
-    projectsEyebrow: "الأعمال والمشاريع",
+    imageNote: "مواد بصرية توضيحية وليست لمشاريع منفذة من الشركة.",
+    projectsEyebrow: "الأعمال السابقة",
     projectsTitle: "أمثلة الأعمال قريباً",
     projectsMessage:
       "نعمل على إعداد أمثلة موثقة للأعمال. ستُضاف هنا عند توفر صور ومعلومات معتمدة.",
@@ -71,30 +72,6 @@ export const labels = {
     cataloguesTitle: "مواد الشركة قريباً",
     cataloguesMessage:
       "لا تتوفر كتالوجات أو ملفات تنزيل معتمدة حالياً. سنضيف المواد هنا عند اعتمادها.",
-    quoteEyebrow: "ابدأ بمشاركة تفاصيل مشروعك",
-    quoteTitle: "اطلب عرض سعر",
-    quoteIntro:
-      "أخبرنا عن احتياجك. سيفتح النموذج واتساب برسالة مُعدة مسبقاً؛ راجعها ثم أرسلها بنفسك.",
-    quotePrivacy:
-      "لا يحفظ الموقع بيانات النموذج ولا يرسلها إلى خادمه. عند المتابعة، تُمرر الرسالة إلى واتساب؛ ولا تصل إلى الشركة إلا بعد الضغط على إرسال.",
-    quoteSubmit: "متابعة عبر واتساب",
-    quoteSendNotice:
-      "سيتم فتح واتساب برسالة جاهزة. يجب عليك مراجعة الرسالة والضغط على إرسال لتصل إلى الشركة.",
-    quoteFullName: "الاسم الكامل",
-    quoteCompany: "اسم الشركة (اختياري)",
-    quotePhone: "رقم الهاتف",
-    quoteEmail: "البريد الإلكتروني",
-    quoteService: "الخدمة المطلوبة",
-    quoteLocation: "موقع المشروع",
-    quoteRequirements: "متطلبات المشروع",
-    quotePreferredContact: "وسيلة التواصل المفضلة",
-    quoteContactOptions: ["واتساب", "اتصال هاتفي", "البريد الإلكتروني"],
-    quotePlaceholder: "اذكر ما تحتاجه وأي تفاصيل تساعد على فهم المشروع.",
-    quoteUnavailableAttachment:
-      "إرفاق الملفات غير متاح حالياً لعدم توفر تخزين آمن للملفات.",
-    quoteInvalidService: "يرجى اختيار فئة خدمة صالحة.",
-    quoteInvalidEmail: "يرجى إدخال بريد إلكتروني صحيح.",
-    required: "مطلوب",
   },
   en: {
     company: "Rukn Al Mashari Al Motanawweiah",
@@ -103,17 +80,18 @@ export const labels = {
     services: "Our services",
     navServices: "What we do",
     about: "About us",
-    contact: "Contact",
-    quote: "Request a quote",
-    projects: "Projects",
+    contact: "Contact us",
+    chatAssistant: "Chat with our AI assistant",
+    projects: "Previous work",
     catalogues: "Catalogues",
     language: "العربية",
     languageLabel: "View this website in Arabic",
     menu: "Menu",
     closeMenu: "Close menu",
     explore: "Explore service",
+    relatedServices: "Explore related services",
     learnMore: "Learn more",
-    reference: "Reference image",
+    reference: "Illustrative imagery",
     call: "Call us",
     email: "Email",
     whatsapp: "WhatsApp",
@@ -132,8 +110,8 @@ export const labels = {
     copyright: "All rights reserved.",
     backHome: "Back to home",
     imageNote:
-      "Illustrative reference photography; these are not company project images.",
-    projectsEyebrow: "Previous work & projects",
+      "Illustrative stock imagery; none of these depict completed Rukn projects.",
+    projectsEyebrow: "Previous work",
     projectsTitle: "Project examples coming soon",
     projectsMessage:
       "Verified examples are being prepared. Project photographs and details will be added when approved.",
@@ -141,30 +119,6 @@ export const labels = {
     cataloguesTitle: "Company materials coming soon",
     cataloguesMessage:
       "No approved catalogues or download files are available yet. Materials will be added here when ready.",
-    quoteEyebrow: "Start with a few project details",
-    quoteTitle: "Request a quote",
-    quoteIntro:
-      "Tell us what you need. The form opens WhatsApp with a prepared message for you to review and send.",
-    quotePrivacy:
-      "This site does not store form details or send them to its server. Continuing passes the prefilled message to WhatsApp; the company receives it only if you press Send.",
-    quoteSubmit: "Continue with WhatsApp",
-    quoteSendNotice:
-      "WhatsApp will open with a prepared message. Review it and press Send to contact the company.",
-    quoteFullName: "Full name",
-    quoteCompany: "Company name (optional)",
-    quotePhone: "Phone number",
-    quoteEmail: "Email address",
-    quoteService: "Service category",
-    quoteLocation: "Project location",
-    quoteRequirements: "Project requirements",
-    quotePreferredContact: "Preferred contact method",
-    quoteContactOptions: ["WhatsApp", "Phone call", "Email"],
-    quotePlaceholder: "Describe what you need and any details that help explain the project.",
-    quoteUnavailableAttachment:
-      "File attachments are unavailable until secure file storage is configured.",
-    quoteInvalidService: "Please choose a valid service category.",
-    quoteInvalidEmail: "Please enter a valid email address.",
-    required: "Required",
   },
 } as const;
 
@@ -192,9 +146,9 @@ export const serviceNames: Record<Locale, Record<ServiceSlug, string>> = {
 export const homeContent = {
   ar: {
     eyebrow: "خبرة متراكمة في السوق السعودي",
-    headline: "نصمم مساحات استثنائية،\nوننفذ حلولاً تدوم",
+    headline: "نصمم مساحات استثنائية، وننفذ حلولاً تدوم",
     intro:
-      "حلول متكاملة للمسابح والساونا وغرف البخار والجاكوزي والنوافير والحدائق — من الفكرة والتصميم إلى التنفيذ والتشغيل.",
+      "حلول متكاملة للتصميم والتنفيذ والتوريد والتركيب والصيانة، ترتقي بجودة المساحات المائية والخارجية.",
     aboutEyebrow: "من نحن",
     aboutTitle: "خبرة السوق، برؤية متجددة",
     aboutBody:
@@ -227,6 +181,18 @@ export const homeContent = {
         body: "خدمات متابعة وصيانة وتشغيل وفق ما يتم الاتفاق عليه.",
       },
     ],
+    capabilitiesEyebrow: "منهجية متكاملة",
+    capabilitiesTitle: "من التصميم إلى التجديد",
+    capabilitiesIntro:
+      "مسار عمل مترابط يواكب احتياج المشروع من الفكرة الأولى إلى العناية المستمرة.",
+    capabilities: [
+      "التصميم",
+      "الإنشاء",
+      "التوريد",
+      "التركيب",
+      "الصيانة",
+      "التجديد",
+    ],
     differenceEyebrow: "لماذا ركن المشاريع",
     differenceTitle: "شريك يركز على احتياج المشروع",
     reasons: [
@@ -244,8 +210,7 @@ export const homeContent = {
       },
     ],
     ctaEyebrow: "مساحتك القادمة تبدأ بفكرة",
-    ctaTitle: "شاركنا تفاصيل مشروعك واطلب عرض سعر.",
-    ctaButton: "طلب عرض سعر",
+    ctaTitle: "مساحتك القادمة تبدأ بحوار.",
     contactEyebrow: "تواصل معنا",
     contactTitle: "نحن في خدمتك",
     location:
@@ -254,9 +219,9 @@ export const homeContent = {
   },
   en: {
     eyebrow: "Accumulated experience in the Saudi market",
-    headline: "Thoughtful spaces.\nEnduring solutions.",
+    headline: "Spaces shaped by water. Built to endure.",
     intro:
-      "Integrated solutions for pools, sauna and steam rooms, jacuzzis, fountains and gardens—from design through delivery, installation and operation.",
+      "Integrated design, construction, supply, installation and maintenance for exceptional water and outdoor spaces.",
     aboutEyebrow: "About us",
     aboutTitle: "Market experience, a renewed perspective",
     aboutBody:
@@ -289,6 +254,18 @@ export const homeContent = {
         body: "Ongoing maintenance and operation can be discussed as part of the brief.",
       },
     ],
+    capabilitiesEyebrow: "Connected capabilities",
+    capabilitiesTitle: "From design to renewal",
+    capabilitiesIntro:
+      "A connected project lifecycle, from the first concept through ongoing care.",
+    capabilities: [
+      "Design",
+      "Construction",
+      "Supply",
+      "Installation",
+      "Maintenance",
+      "Renovation",
+    ],
     differenceEyebrow: "Why Rukn Al Mashari",
     differenceTitle: "A partner focused on your requirements",
     reasons: [
@@ -306,8 +283,7 @@ export const homeContent = {
       },
     ],
     ctaEyebrow: "Your next space starts with an idea",
-    ctaTitle: "Share your project details and request a quote.",
-    ctaButton: "Request a quote",
+    ctaTitle: "Your next space begins with a conversation.",
     contactEyebrow: "Contact",
     contactTitle: "We’re here to help",
     location:
@@ -340,7 +316,7 @@ export const serviceContent: Record<
       eyebrow: "تصميم وتنفيذ المسابح",
       description:
         "تصميم المسابح وإنشاؤها وعزلها وتشطيبها وتجهيزها بأنظمة الترشيح والتدوير والمعالجة، مع خدمات الصيانة والتجديد.",
-      alt: "صورة مرجعية لمسبح خارجي بمياه صافية بجوار منزل عصري",
+      alt: "صورة مرجعية لمسبح خارجي بجوار فيلا حجرية مضاءة عند الغروب",
       introduction:
         "من المسابح الخاصة إلى المساحات المائية المتكاملة، نناقش احتياج المشروع ونطاقه لتقديم حل مناسب للموقع والاستخدام.",
       overviewTitle: "حل متكامل للمسبح",
@@ -386,7 +362,7 @@ export const serviceContent: Record<
       eyebrow: "حلول الجاكوزي والسبا",
       description:
         "تصميم وإنشاء وتوريد وتركيب وصيانة وتشغيل حلول الجاكوزي والسبا.",
-      alt: "صورة مرجعية لجاكوزي خارجي مع نفاثات مائية ظاهرة",
+      alt: "صورة مرجعية لجاكوزي داخلي مع نفاثات علاج مائي وتفاصيل خشبية",
       introduction:
         "نساعد على تخطيط مساحات الجاكوزي والسبا بما يتناسب مع الموقع والاستخدام، من الفكرة الأولية حتى التجهيز.",
       overviewTitle: "عناية بكل تفاصيل التجربة",
@@ -409,7 +385,7 @@ export const serviceContent: Record<
       eyebrow: "عناصر مائية معمارية",
       description:
         "تصميم وتنفيذ وتوريد وتركيب وصيانة وتشغيل النوافير والشلالات المائية.",
-      alt: "صورة مرجعية لنافورة معمارية مضاءة ليلاً أمام مبنى حديث",
+      alt: "صورة مرجعية لشلال جداري معاصر بجوار حوض مائي وحجر طبيعي",
       introduction:
         "تضيف العناصر المائية حضوراً هادئاً للمكان. نناقش الفكرة والموقع وطريقة الاستخدام قبل تحديد الحل المناسب.",
       overviewTitle: "عنصر مائي ينسجم مع المكان",
@@ -432,7 +408,7 @@ export const serviceContent: Record<
       eyebrow: "المساحات الخارجية والحدائق",
       description:
         "حلول تنسيق المواقع تشمل التصميم والتنفيذ والتوريد والتركيب والصيانة والتشغيل.",
-      alt: "صورة مرجعية لممر حديقة مضاء تحيط به أشجار النخيل والنباتات",
+      alt: "صورة مرجعية لحديقة فيلا عصرية تضم أشجار نخيل وعشباً وممراً حجرياً",
       introduction:
         "نخطط للمساحات الخارجية مع مراعاة طبيعة الموقع والاستخدام المطلوب، لربط العناصر المختلفة ضمن تصور متناسق.",
       overviewTitle: "مساحات خارجية مدروسة",
@@ -456,7 +432,7 @@ export const serviceContent: Record<
       eyebrow: "العناية المستمرة وتحديث المساحات",
       description:
         "خدمات الفحص والصيانة الوقائية والتصحيحية والإصلاح والترميم وتحديث المعدات لمجالات الشركة.",
-      alt: "صورة مرجعية لمسبح خارجي كأحد المجالات التي قد تشملها أعمال الصيانة",
+      alt: "صورة مرجعية لفني يعمل على صيانة مضخة مياه",
       introduction:
         "نناقش احتياج الصيانة أو التجديد وفق حالة الموقع والعناصر القائمة ونطاق العمل المطلوب، دون افتراض توافر قطع أو مواعيد مسبقة.",
       overviewTitle: "صيانة وتجديد بحسب نطاق العمل",
@@ -479,7 +455,7 @@ export const serviceContent: Record<
       eyebrow: "تجهيزات لمجالات المياه والعافية",
       description:
         "معدات وإكسسوارات وقطع غيار مرتبطة بالمسابح والساونا والجاكوزي والنوافير والمساحات الخارجية وفق التوفر والنطاق.",
-      alt: "صورة مرجعية لمعدات تسخين الساونا ضمن تجهيزات العافية",
+      alt: "صورة مرجعية لمعدات تسخين مياه مرتبة داخل غرفة تقنية",
       introduction:
         "نساعد في تحديد فئة التجهيزات أو المكونات المطلوبة ضمن مجال المشروع، ثم مناقشة التوافق والتوفر مع الفريق قبل اعتماد أي طلب.",
       overviewTitle: "تجهيزات مرتبطة باحتياج المشروع",
@@ -550,7 +526,7 @@ export const serviceContent: Record<
       eyebrow: "Jacuzzi and spa solutions",
       description:
         "Design, construction, supply, installation, maintenance and operation for jacuzzi and spa spaces.",
-      alt: "Reference image of an outdoor whirlpool spa with visible water jets",
+      alt: "Reference image of an indoor jacuzzi with hydrotherapy jets and wood accents",
       introduction:
         "We help plan jacuzzi and spa spaces around the site and intended use, from early concepts through to fit-out.",
       overviewTitle: "Considered details for wellbeing",
@@ -573,7 +549,7 @@ export const serviceContent: Record<
       eyebrow: "Architectural water features",
       description:
         "Design, construction, supply, installation, maintenance and operation of fountains and water features.",
-      alt: "Reference photo of an illuminated architectural fountain beside a modern building at night",
+      alt: "Reference image of a contemporary wall waterfall beside a pool and stonework",
       introduction:
         "Water features bring a quiet presence to a space. We discuss the concept, setting and intended use before defining a suitable approach.",
       overviewTitle: "A water feature in its setting",
@@ -596,7 +572,7 @@ export const serviceContent: Record<
       eyebrow: "Gardens and outdoor spaces",
       description:
         "Landscaping services include design, implementation, supply, installation, maintenance and operation.",
-      alt: "Reference image of an illuminated garden walkway framed by palm trees and planted greenery",
+      alt: "Reference image of a modern villa garden with palm trees, lawn and a stone path",
       introduction:
         "We plan outdoor spaces with the site and intended use in mind, bringing the different elements together in a coherent proposal.",
       overviewTitle: "Thoughtful outdoor spaces",
@@ -620,7 +596,7 @@ export const serviceContent: Record<
       eyebrow: "Ongoing care and renewal",
       description:
         "Inspection, preventive and corrective maintenance, repairs, renovation and equipment upgrades across relevant service areas.",
-      alt: "Reference image of an outdoor swimming pool, one of the areas that may require maintenance",
+      alt: "Reference image of a technician servicing water-pump equipment",
       introduction:
         "Maintenance and renovation needs are discussed in light of the site, existing elements and requested scope, without assuming item availability or lead times.",
       overviewTitle: "Maintenance and renewal by scope",
@@ -643,7 +619,7 @@ export const serviceContent: Record<
       eyebrow: "Equipment for water and wellness spaces",
       description:
         "Equipment, accessories and spare parts related to pools, saunas, jacuzzis, fountains and outdoor spaces, subject to scope and confirmation.",
-      alt: "Reference image of sauna heating equipment as an example of wellness equipment",
+      alt: "Reference image of organized water-heating equipment in a plant room",
       introduction:
         "We help identify the equipment or component category related to a project, then discuss compatibility and availability with the team before any order is confirmed.",
       overviewTitle: "Equipment considered for the project",

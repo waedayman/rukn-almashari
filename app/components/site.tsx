@@ -10,6 +10,7 @@ import {
   type Locale,
   type ServiceSlug,
 } from "@/app/lib/site-data";
+import { HeaderScrollBehavior } from "@/app/components/header-scroll-behavior";
 
 type SiteProps = {
   lang: Locale;
@@ -24,25 +25,26 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
   const copy = labels[lang];
   const otherLang: Locale = lang === "ar" ? "en" : "ar";
   const homeHref = `/${lang}`;
-  const quoteHref = `${homeHref}#quote`;
 
   return (
     <header className="site-header">
+      <HeaderScrollBehavior />
       <div className="header-inner">
         <Link
           className="brand"
           href={homeHref}
           aria-label={`${copy.company} — ${copy.home}`}
         >
-          <Image
-            src="/images/rukn-logo.jfif"
-            alt={copy.company}
-            width={72}
-            height={72}
-            priority
-            unoptimized
-            className="brand-logo"
-          />
+          <span className="logo-art-frame brand-logo-frame">
+            <Image
+              src="/images/rukn-logo.png"
+              alt={copy.company}
+              width={600}
+              height={554}
+              sizes="(max-width: 980px) 196px, (max-width: 1180px) 272px, 358px"
+              className="brand-logo"
+            />
+          </span>
           <span className="brand-name">{copy.company}</span>
         </Link>
 
@@ -71,12 +73,6 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
               ))}
             </div>
           </details>
-          <Link className="nav-link" href={`${homeHref}#projects`}>
-            {copy.projects}
-          </Link>
-          <Link className="nav-link" href={`${homeHref}#catalogues`}>
-            {copy.catalogues}
-          </Link>
           <Link className="nav-link" href={`${homeHref}#contact`}>
             {copy.contact}
           </Link>
@@ -91,9 +87,14 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
           >
             {copy.language}
           </Link>
-          <Link className="button button-small button-light" href={quoteHref}>
-            {copy.quote}
-          </Link>
+          <a
+            className="button button-small button-light"
+            href={contactDetails.whatsappHref}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {copy.whatsapp}
+          </a>
         </div>
 
         <details className="mobile-menu">
@@ -117,9 +118,6 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
               </div>
             </details>
             <Link href={`${homeHref}#about`}>{copy.about}</Link>
-            <Link href={`${homeHref}#projects`}>{copy.projects}</Link>
-            <Link href={`${homeHref}#catalogues`}>{copy.catalogues}</Link>
-            <Link href={quoteHref}>{copy.quote}</Link>
             <Link href={`${homeHref}#contact`}>{copy.contact}</Link>
             <Link href={`/${otherLang}${currentSlug ? `/${currentSlug}` : ""}`}>
               {copy.language}
@@ -148,14 +146,16 @@ export function SiteFooter({ lang }: SiteProps) {
       <div className="footer-main">
         <div className="footer-brand-block">
           <Link className="footer-brand" href={`/${lang}`}>
-            <Image
-              src="/images/rukn-logo.jfif"
-              alt={copy.company}
-              width={72}
-              height={72}
-              unoptimized
-              className="footer-logo"
-            />
+            <span className="logo-art-frame footer-logo-frame">
+              <Image
+                src="/images/rukn-logo.png"
+                alt={copy.company}
+                width={600}
+                height={554}
+                sizes="248px"
+                className="footer-logo"
+              />
+            </span>
             <span>{copy.company}</span>
           </Link>
           <p>{copy.footerTagline}</p>

@@ -163,6 +163,15 @@ export function ChatWidget({
   const launcherRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    function openChat() {
+      setIsOpen(true);
+    }
+
+    window.addEventListener("rukn:open-chat", openChat);
+    return () => window.removeEventListener("rukn:open-chat", openChat);
+  }, []);
+
+  useEffect(() => {
     if (!isOpen || availability !== "unknown") return;
     let active = true;
 

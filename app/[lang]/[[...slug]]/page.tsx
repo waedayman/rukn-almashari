@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { QuoteRequestForm } from "@/app/components/quote-request-form";
+import { ChatOpenButton } from "@/app/components/chat-open-button";
+import { HeroMedia } from "@/app/components/hero-media";
+import { ScrollRevealObserver } from "@/app/components/scroll-reveal-observer";
 import { SiteFrame } from "@/app/components/site";
 import {
   contactDetails,
@@ -35,6 +37,16 @@ function routeFor(lang: Locale, slug?: ServiceSlug) {
   return `/${lang}${slug ? `/${slug}` : ""}`;
 }
 
+const relatedServiceSlugs: Record<ServiceSlug, ServiceSlug[]> = {
+  "swimming-pools": ["jacuzzi-spa", "sauna", "maintenance-renovation"],
+  sauna: ["jacuzzi-spa", "swimming-pools", "equipment-spare-parts"],
+  "jacuzzi-spa": ["swimming-pools", "sauna", "equipment-spare-parts"],
+  "water-fountains": ["landscaping", "swimming-pools", "maintenance-renovation"],
+  landscaping: ["water-fountains", "maintenance-renovation", "swimming-pools"],
+  "maintenance-renovation": ["swimming-pools", "water-fountains", "equipment-spare-parts"],
+  "equipment-spare-parts": ["swimming-pools", "jacuzzi-spa", "maintenance-renovation"],
+};
+
 export function generateStaticParams(): Array<{ lang: Locale; slug: string[] }> {
   return locales.flatMap((lang) => [
     { lang, slug: [] },
@@ -65,7 +77,9 @@ export async function generateMetadata({
       : "Integrated services for pools, sauna and steam rooms, jacuzzis, fountains, landscaping, maintenance, renovation, equipment and spare parts in Riyadh.";
   const path = routeFor(lang, currentSlug);
   const alternatePath = routeFor(lang === "ar" ? "en" : "ar", currentSlug);
-  const image = currentSlug ? serviceImages[currentSlug] : serviceImages["swimming-pools"];
+  const image = currentSlug
+    ? serviceImages[currentSlug]
+    : "/images/hero/villa-pool-poster.webp";
   const siteUrl = process.env.SITE_URL;
 
   return {
@@ -85,7 +99,16 @@ export async function generateMetadata({
       siteName: baseTitle[lang],
       locale: lang === "ar" ? "ar_SA" : "en_SA",
       images: siteUrl
-        ? [{ url: image, alt: service?.alt ?? labels[lang].imageNote }]
+        ? [
+            {
+              url: image,
+              alt:
+                service?.alt ??
+                (lang === "ar"
+                  ? "لقطة توضيحية لفيلا معاصرة ومسبح خارجي"
+                  : "Illustrative footage of a contemporary villa and outdoor pool"),
+            },
+          ]
         : undefined,
     },
     twitter: {
@@ -102,11 +125,13 @@ function ReferenceImage({
   alt,
   lang,
   priority = false,
+  sizes = "(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 45vw",
 }: {
   src: string;
   alt: string;
   lang: Locale;
   priority?: boolean;
+  sizes?: string;
 }) {
   return (
     <>
@@ -115,7 +140,7 @@ function ReferenceImage({
         alt={alt}
         fill
         priority={priority}
-        sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 45vw"
+        sizes={sizes}
         className="cover-image"
       />
       <span className="reference-tag">{labels[lang].reference}</span>
@@ -130,18 +155,10 @@ function HomePage({ lang }: { lang: Locale }) {
 
   return (
     <main id="main">
+      <ScrollRevealObserver />
       <section className="hero">
         <div className="hero-image">
-          <ReferenceImage
-            src={serviceImages["swimming-pools"]}
-            lang={lang}
-            alt={
-              isArabic
-                ? "صورة مرجعية لمسبح خارجي ضمن مساحة معمارية معاصرة"
-                : "Reference image of an outdoor swimming pool within a contemporary architectural setting"
-            }
-            priority
-          />
+          <HeroMedia lang={lang} />
         </div>
         <div className="hero-shade" />
         <div className="hero-content page-width">
@@ -152,17 +169,27 @@ function HomePage({ lang }: { lang: Locale }) {
           <h1>{content.headline}</h1>
           <p className="hero-intro">{content.intro}</p>
           <div className="hero-actions">
-            <a
-              className="button button-light"
-              href="#quote"
-            >
-              {copy.quote}
+            <Link className="button button-light" href="#contact">
+              {copy.contact}
               <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
+            <ChatOpenButton
+              className="text-link text-link-light"
+              label={copy.chatAssistant}
+            />
             <Link className="text-link text-link-light" href="#services">
               {copy.services}
               <span aria-hidden="true">↓</span>
             </Link>
+            <a
+              className="text-link text-link-light hero-whatsapp"
+              href={contactDetails.whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {copy.whatsapp}
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
         <div className="hero-location" dir="ltr">
@@ -177,7 +204,7 @@ function HomePage({ lang }: { lang: Locale }) {
 
       <section className="about-section section-pad" id="about">
         <div className="page-width about-grid">
-          <div className="about-copy">
+          <div className="about-copy" data-reveal="up">
             <p className="eyebrow">{content.aboutEyebrow}</p>
             <h2>{content.aboutTitle}</h2>
             <p className="body-copy">{content.aboutBody}</p>
@@ -187,7 +214,7 @@ function HomePage({ lang }: { lang: Locale }) {
               <span aria-hidden="true">↗</span>
             </Link>
           </div>
-          <div className="experience-card">
+          <div className="experience-card" data-reveal="up">
             <div className="experience-mark" aria-hidden="true">
               <span>30</span>
               <span className="experience-plus">≈</span>
@@ -203,9 +230,6 @@ function HomePage({ lang }: { lang: Locale }) {
                 ? "الكيان القانوني الحالي تأسس قبل نحو عامين."
                 : "The current legal entity was established around two years ago."}
             </small>
-            <span className="card-watermark" aria-hidden="true">
-              R
-            </span>
           </div>
         </div>
       </section>
@@ -227,23 +251,57 @@ function HomePage({ lang }: { lang: Locale }) {
                   className={`service-card service-card-${index + 1}`}
                   href={routeFor(lang, slug)}
                   key={slug}
+                  data-reveal="up"
                 >
                   <div className="service-card-image">
-                    <ReferenceImage src={serviceImages[slug]} alt={service.alt} lang={lang} />
+                    <ReferenceImage
+                      src={serviceImages[slug]}
+                      alt={service.alt}
+                      lang={lang}
+                      sizes="(max-width: 720px) 100vw, (max-width: 980px) 50vw, 45vw"
+                    />
+                    <span className="service-card-shade" aria-hidden="true" />
                     <span className="service-index">0{index + 1}</span>
-                  </div>
-                  <div className="service-card-content">
-                    <h3>{serviceNames[lang][slug]}</h3>
-                    <span className="service-card-link">
-                      {copy.explore}
-                      <span aria-hidden="true">↗</span>
-                    </span>
+                    <div className="service-card-content">
+                      <h3>{serviceNames[lang][slug]}</h3>
+                      <span className="service-card-link">
+                        {copy.explore}
+                        <span aria-hidden="true">↗</span>
+                      </span>
+                    </div>
                   </div>
                 </Link>
               );
             })}
+            <p className="image-disclaimer">{copy.imageNote}</p>
           </div>
-          <p className="image-disclaimer">{copy.imageNote}</p>
+        </div>
+      </section>
+
+      <section className="capabilities-section section-pad">
+        <div className="page-width">
+          <div className="capabilities-heading" data-reveal="up">
+            <div>
+              <p className="eyebrow">{content.capabilitiesEyebrow}</p>
+              <h2>{content.capabilitiesTitle}</h2>
+            </div>
+            <p>{content.capabilitiesIntro}</p>
+          </div>
+          <ol className="capabilities-flow">
+            {content.capabilities.map((step, index) => (
+              <li
+                className="capability-step"
+                key={step}
+                data-reveal="up"
+              >
+                <span>0{index + 1}</span>
+                <h3>{step}</h3>
+                {index < content.capabilities.length - 1 && (
+                  <span className="capability-arrow" aria-hidden="true">↗</span>
+                )}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -258,7 +316,7 @@ function HomePage({ lang }: { lang: Locale }) {
           </div>
           <ol className="process-grid">
             {content.process.map((step, index) => (
-              <li className="process-step" key={step.title}>
+              <li className="process-step" key={step.title} data-reveal="up">
                 <span className="process-number">0{index + 1}</span>
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
@@ -270,13 +328,13 @@ function HomePage({ lang }: { lang: Locale }) {
 
       <section className="reasons-section section-pad">
         <div className="page-width reasons-grid">
-          <div className="reasons-heading">
+          <div className="reasons-heading" data-reveal="up">
             <p className="eyebrow">{content.differenceEyebrow}</p>
             <h2>{content.differenceTitle}</h2>
           </div>
           <div className="reasons-list">
             {content.reasons.map((reason, index) => (
-              <article className="reason-item" key={reason.title}>
+              <article className="reason-item" key={reason.title} data-reveal="up">
                 <span className="reason-number">0{index + 1}</span>
                 <div>
                   <h3>{reason.title}</h3>
@@ -288,52 +346,31 @@ function HomePage({ lang }: { lang: Locale }) {
         </div>
       </section>
 
-      <section className="projects-section section-pad" id="projects">
-        <div className="page-width">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">{copy.projectsEyebrow}</p>
-              <h2>{copy.projectsTitle}</h2>
-            </div>
-          </div>
-          <div className="coming-soon-card">
-            <span className="coming-soon-index">01</span>
-            <p>{copy.projectsMessage}</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="catalogues-section section-pad" id="catalogues">
-        <div className="page-width">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">{copy.cataloguesEyebrow}</p>
-              <h2>{copy.cataloguesTitle}</h2>
-            </div>
-          </div>
-          <div className="coming-soon-card">
-            <span className="coming-soon-index">02</span>
-            <p>{copy.cataloguesMessage}</p>
-          </div>
-        </div>
-      </section>
-
       <section className="contact-cta-banner">
         <div className="page-width contact-cta-banner-inner">
           <div>
             <p className="eyebrow eyebrow-light">{content.ctaEyebrow}</p>
             <h2>{content.ctaTitle}</h2>
           </div>
-          <Link className="button button-light" href="#quote">
-            {content.ctaButton}
-            <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-      </section>
-
-      <section className="quote-section section-pad" id="quote">
-        <div className="page-width">
-          <QuoteRequestForm lang={lang} />
+          <div className="contact-cta-actions">
+            <Link className="button button-light" href="#contact">
+              {copy.contact}
+              <span aria-hidden="true">↗</span>
+            </Link>
+            <a
+              className="text-link text-link-light"
+              href={contactDetails.whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {copy.whatsapp}
+              <span aria-hidden="true">↗</span>
+            </a>
+            <ChatOpenButton
+              className="text-link text-link-light"
+              label={copy.chatAssistant}
+            />
+          </div>
         </div>
       </section>
 
@@ -412,12 +449,20 @@ function ServicePage({
   const copy = labels[lang];
   const service = serviceContent[lang][slug];
   const isArabic = lang === "ar";
+  const serviceNumber = String(serviceSlugs.indexOf(slug) + 1).padStart(2, "0");
+  const relatedServices = relatedServiceSlugs[slug];
 
   return (
-    <main id="main">
+    <main id="main" className={`service-page service-page-${slug}`}>
       <section className="service-hero">
         <div className="service-hero-image">
-          <ReferenceImage src={serviceImages[slug]} alt={service.alt} lang={lang} priority />
+          <ReferenceImage
+            src={serviceImages[slug]}
+            alt={service.alt}
+            lang={lang}
+            priority
+            sizes="100vw"
+          />
         </div>
         <div className="service-hero-shade" />
         <div className="page-width service-hero-content">
@@ -429,11 +474,14 @@ function ServicePage({
           <p className="eyebrow eyebrow-light">{service.eyebrow}</p>
           <h1>{service.title}</h1>
           <p>{service.introduction}</p>
-          <Link className="button button-light" href={`/${lang}#quote`}>
-            {copy.quote}
+          <Link className="button button-light" href={`/${lang}#contact`}>
+            {copy.contact}
             <span aria-hidden="true">↗</span>
           </Link>
         </div>
+        <span className="service-hero-number" dir="ltr" aria-hidden="true">
+          {serviceNumber} <span>/ 07</span>
+        </span>
         <span className="service-hero-disclaimer">{copy.imageNote}</span>
       </section>
 
@@ -473,8 +521,8 @@ function ServicePage({
 
       <section className="equipment-section section-pad">
         <div className="page-width equipment-card">
-          <div className="equipment-image">
-            <ReferenceImage src={serviceImages[slug]} alt={service.alt} lang={lang} />
+          <div className="equipment-index" aria-hidden="true" dir="ltr">
+            {serviceNumber}
           </div>
           <div className="equipment-copy">
             <p className="eyebrow">{serviceNames[lang][slug]}</p>
@@ -493,6 +541,25 @@ function ServicePage({
         </div>
       </section>
 
+      <section className="related-services-section section-pad">
+        <div className="page-width">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">{copy.services}</p>
+              <h2>{copy.relatedServices}</h2>
+            </div>
+          </div>
+          <nav className="related-services-list" aria-label={copy.relatedServices}>
+            {relatedServices.map((relatedSlug) => (
+              <Link href={routeFor(lang, relatedSlug)} key={relatedSlug}>
+                <span>{serviceNames[lang][relatedSlug]}</span>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </section>
+
       <section className="service-cta">
         <div className="page-width service-cta-inner">
           <div>
@@ -503,8 +570,8 @@ function ServicePage({
                 : "Have a project in mind?"}
             </h2>
           </div>
-          <Link className="button button-light" href={`/${lang}#quote`}>
-            {copy.quote}
+          <Link className="button button-light" href={`/${lang}#contact`}>
+            {copy.contact}
             <span aria-hidden="true">↗</span>
           </Link>
         </div>
