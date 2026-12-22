@@ -11,6 +11,7 @@ import {
   type ServiceSlug,
 } from "@/app/lib/site-data";
 import { HeaderScrollBehavior } from "@/app/components/header-scroll-behavior";
+import { MobileNavigation } from "@/app/components/mobile-navigation";
 
 type SiteProps = {
   lang: Locale;
@@ -97,41 +98,7 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
           </a>
         </div>
 
-        <details className="mobile-menu">
-          <summary aria-label={copy.menu}>
-            <span className="menu-lines" aria-hidden="true">
-              <span />
-              <span />
-            </span>
-            <span className="sr-only">{copy.menu}</span>
-          </summary>
-          <nav className="mobile-nav" aria-label={copy.navServices}>
-            <Link href={homeHref}>{copy.home}</Link>
-            <details className="mobile-services-dropdown">
-              <summary>{copy.services}</summary>
-              <div>
-                {serviceSlugs.map((slug) => (
-                  <Link href={serviceHref(lang, slug)} key={slug}>
-                    {serviceNames[lang][slug]}
-                  </Link>
-                ))}
-              </div>
-            </details>
-            <Link href={`${homeHref}#about`}>{copy.about}</Link>
-            <Link href={`${homeHref}#contact`}>{copy.contact}</Link>
-            <Link href={`/${otherLang}${currentSlug ? `/${currentSlug}` : ""}`}>
-              {copy.language}
-            </Link>
-            <a
-              className="button button-dark"
-              href={contactDetails.whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {copy.whatsapp}
-            </a>
-          </nav>
-        </details>
+        <MobileNavigation lang={lang} currentSlug={currentSlug} />
       </div>
     </header>
   );

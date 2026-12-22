@@ -3135,6 +3135,10 @@ html.motion-ready [data-reveal].is-visible {
   opacity: 0.72;
 }
 
+.site-header .brand-name {
+  color: var(--navy);
+}
+
 .site-header-scrolled .brand-logo {
   filter: none;
 }
