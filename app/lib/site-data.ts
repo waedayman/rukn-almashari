@@ -30,7 +30,7 @@ export const serviceImages: Record<ServiceSlug, string> = {
 export const labels = {
   ar: {
     company: "شركة ركن المشاريع المتنوعة",
-    englishCompany: "Rukn Al Mashari Al Motanawweiah Company",
+    englishCompany: "Rukn Almashari Almutanawwia Company",
     home: "الرئيسية",
     services: "خدماتنا",
     navServices: "مجالات العمل",
@@ -74,8 +74,8 @@ export const labels = {
       "لا تتوفر كتالوجات أو ملفات تنزيل معتمدة حالياً. سنضيف المواد هنا عند اعتمادها.",
   },
   en: {
-    company: "Rukn Al Mashari Al Motanawweiah",
-    englishCompany: "Rukn Al Mashari Al Motanawweiah Company",
+    company: "Rukn Almashari Almutanawwia Company",
+    englishCompany: "Rukn Almashari Almutanawwia Company",
     home: "Home",
     services: "Our services",
     navServices: "What we do",
@@ -266,7 +266,7 @@ export const homeContent = {
       "Maintenance",
       "Renovation",
     ],
-    differenceEyebrow: "Why Rukn Al Mashari",
+    differenceEyebrow: "Why Rukn Almashari Almutanawwia Company",
     differenceTitle: "A partner focused on your requirements",
     reasons: [
       {

@@ -23,7 +23,7 @@ import {
 const locales: Locale[] = ["ar", "en"];
 const baseTitle = {
   ar: "شركة ركن المشاريع المتنوعة",
-  en: "Rukn Al Mashari Al Motanawweiah Company",
+  en: "Rukn Almashari Almutanawwia Company",
 } satisfies Record<Locale, string>;
 
 function isLocale(value: string): value is Locale {
@@ -76,7 +76,7 @@ export async function generateMetadata({
     ? `${lang === "ar" ? "الوظائف" : "Careers"} | ${baseTitle[lang]}`
     : service ? `${service.title} | ${baseTitle[lang]}` : baseTitle[lang];
   const description = isCareers
-    ? (lang === "ar" ? "تقدم بطلب وظيفة لدى شركة ركن المشاريع المتنوعة في الرياض." : "Apply for career opportunities with Rukn Al Mashari in Riyadh.")
+    ? (lang === "ar" ? "تقدم بطلب وظيفة لدى شركة ركن المشاريع المتنوعة في الرياض." : "Apply for career opportunities with Rukn Almashari Almutanawwia Company in Riyadh.")
     : service
     ? service.description
     : lang === "ar"

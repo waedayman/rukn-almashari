@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
       body: JSON.stringify({
         from: sender,
         to: [RECIPIENT],
-        subject: "New Careers Application — Rukn Al Mashari",
+        subject: "New Careers Application — Rukn Almashari Almutanawwia Company",
         text: message,
         attachments: [{ filename, content: Buffer.from(bytes).toString("base64"), content_type: mime }],
       }),

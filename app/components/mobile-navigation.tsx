@@ -147,13 +147,13 @@ useEffect(() => {
           <div className="rukn-drawer-header">
             <div className="rukn-drawer-brand">
               <span className="rukn-drawer-eyebrow">
-                RUKN AL MASHARI
+                Rukn Almashari Almutanawwia Company
               </span>
 
               <strong>
                 {lang === "ar"
                   ? "شركة ركن المشاريع المتنوعة"
-                  : "Rukn Al Mashari"}
+                  : "Rukn Almashari Almutanawwia Company"}
               </strong>
             </div>
 

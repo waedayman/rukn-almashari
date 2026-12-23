@@ -20,12 +20,12 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
 
 export const metadata: Metadata = {
   title: {
-    default: "Rukn Al Mashari Al Motanawweiah Company",
+    default: "Rukn Almashari Almutanawwia Company",
     template: "%s",
   },
   description:
     "Integrated design, construction, supply, installation, maintenance and operation for pools, saunas, spas, fountains and landscaping in Riyadh, Saudi Arabia.",
-  applicationName: "Rukn Al Mashari Al Motanawweiah",
+  applicationName: "Rukn Almashari Almutanawwia Company",
   category: "Engineering and construction services",
 };
 

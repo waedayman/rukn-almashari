@@ -1,4 +1,4 @@
-# Rukn Al Mashari Al Motanawweiah
+# Rukn Almashari Almutanawwia Company
 
 Bilingual Arabic/English corporate website for شركة ركن المشاريع المتنوعة. The localized homepages are `/ar` and `/en`; seven service categories are available under each language route.
 
