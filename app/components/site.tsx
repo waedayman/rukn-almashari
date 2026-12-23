@@ -22,14 +22,22 @@ function serviceHref(lang: Locale, slug: ServiceSlug) {
   return `/${lang}/${slug}`;
 }
 
+function careersHref(lang: Locale) {
+  return `/${lang}/careers`;
+}
+
 export function SiteHeader({ lang, currentSlug }: SiteProps) {
   const copy = labels[lang];
   const otherLang: Locale = lang === "ar" ? "en" : "ar";
   const homeHref = `/${lang}`;
+  const careersLabel = lang === "ar" ? "الوظائف" : "Careers";
+  const projectsLabel = lang === "ar" ? "المشاريع" : "Projects";
+  const cataloguesLabel = lang === "ar" ? "الكتالوجات" : "Catalogues";
 
   return (
     <header className="site-header">
       <HeaderScrollBehavior />
+
       <div className="header-inner">
         <Link
           className="brand"
@@ -50,17 +58,23 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
         </Link>
 
         <nav className="desktop-nav" aria-label={copy.navServices}>
-          <Link className={!currentSlug ? "nav-link active" : "nav-link"} href={homeHref}>
+          <Link
+            className={!currentSlug ? "nav-link active" : "nav-link"}
+            href={homeHref}
+          >
             {copy.home}
           </Link>
+
           <Link className="nav-link" href={`${homeHref}#about`}>
             {copy.about}
           </Link>
+
           <details className="services-dropdown">
             <summary className="nav-link">
               {copy.services}
               <span aria-hidden="true">⌄</span>
             </summary>
+
             <div className="services-dropdown-menu">
               {serviceSlugs.map((slug) => (
                 <Link
@@ -74,6 +88,19 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
               ))}
             </div>
           </details>
+
+          <Link className="nav-link" href={`${homeHref}#projects`}>
+            {projectsLabel}
+          </Link>
+
+          <Link className="nav-link" href={`${homeHref}#catalogues`}>
+            {cataloguesLabel}
+          </Link>
+
+          <Link className="nav-link" href={careersHref(lang)}>
+            {careersLabel}
+          </Link>
+
           <Link className="nav-link" href={`${homeHref}#contact`}>
             {copy.contact}
           </Link>
@@ -88,11 +115,12 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
           >
             {copy.language}
           </Link>
+
           <a
             className="button button-small button-light"
             href={contactDetails.whatsappHref}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             {copy.whatsapp}
           </a>
@@ -107,6 +135,9 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
 export function SiteFooter({ lang }: SiteProps) {
   const copy = labels[lang];
   const isArabic = lang === "ar";
+  const careersLabel = isArabic ? "الوظائف" : "Careers";
+  const projectsLabel = isArabic ? "المشاريع" : "Projects";
+  const cataloguesLabel = isArabic ? "الكتالوجات" : "Catalogues";
 
   return (
     <footer className="site-footer">
@@ -123,30 +154,51 @@ export function SiteFooter({ lang }: SiteProps) {
                 className="footer-logo"
               />
             </span>
+
             <span>{copy.company}</span>
           </Link>
+
           <p>{copy.footerTagline}</p>
         </div>
 
         <div className="footer-column">
           <h2>{copy.navServices}</h2>
+
           <Link href={`/${lang}`}>{copy.home}</Link>
+
           {serviceSlugs.map((slug) => (
             <Link href={serviceHref(lang, slug)} key={slug}>
               {serviceNames[lang][slug]}
             </Link>
           ))}
+
+          <Link href={`/${lang}#projects`}>{projectsLabel}</Link>
+          <Link href={`/${lang}#catalogues`}>{cataloguesLabel}</Link>
+          <Link href={careersHref(lang)}>{careersLabel}</Link>
         </div>
 
         <div className="footer-column">
           <h2>{copy.contact}</h2>
+
           <a href={contactDetails.phoneHref} dir="ltr">
             {contactDetails.phone}
           </a>
-          <a href={contactDetails.emailHref}>{contactDetails.email}</a>
-          <a href={contactDetails.whatsappHref} target="_blank" rel="noreferrer">
-            {copy.whatsapp}
+
+          <a href={contactDetails.emailHref}>
+            {contactDetails.email}
           </a>
+
+          <a
+            href={contactDetails.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.whatsapp}
+            {contactDetails.whatsapp && (
+              <span dir="ltr"> — {contactDetails.whatsapp}</span>
+            )}
+          </a>
+
           <p>
             {isArabic
               ? "حي الياسمين، طريق أنس بن مالك، الرياض"
@@ -156,25 +208,35 @@ export function SiteFooter({ lang }: SiteProps) {
 
         <div className="footer-column legal-column">
           <h2>{copy.legal}</h2>
+
           <p>
             <span>{copy.manager}:</span> {managerNames[lang]}
           </p>
+
           <p>
             <span>{copy.commercialRegistration}:</span> 7050076301
           </p>
+
           <p>
             <span>{copy.vat}:</span> 313005417500003
           </p>
+
           <p>
             <span>{copy.municipalLicense}:</span> 480626962317
           </p>
         </div>
       </div>
+
       <div className="footer-bottom">
         <span>
           © {copy.englishCompany}. {copy.copyright}
         </span>
-        <span>{isArabic ? "الرياض، المملكة العربية السعودية" : "Riyadh, Saudi Arabia"}</span>
+
+        <span>
+          {isArabic
+            ? "الرياض، المملكة العربية السعودية"
+            : "Riyadh, Saudi Arabia"}
+        </span>
       </div>
     </footer>
   );
@@ -186,12 +248,21 @@ export function SiteFrame({
   children,
 }: SiteProps & { children: ReactNode }) {
   return (
-    <div className="site-frame" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
+    <div
+      className="site-frame"
+      lang={lang}
+      dir={lang === "ar" ? "rtl" : "ltr"}
+    >
       <a className="skip-link" href="#main">
-        {lang === "ar" ? "تجاوز إلى المحتوى" : "Skip to content"}
+        {lang === "ar"
+          ? "تجاوز إلى المحتوى"
+          : "Skip to content"}
       </a>
+
       <SiteHeader lang={lang} currentSlug={currentSlug} />
+
       {children}
+
       <SiteFooter lang={lang} />
     </div>
   );

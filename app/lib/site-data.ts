@@ -640,14 +640,25 @@ export const serviceContent: Record<
   },
 };
 
+
 export const contactDetails = {
-  phone: "+966 50 260 0068",
-  phoneHref: "tel:+966502600068",
+  // Phone calls only
+  phone: "+966 50 547 0772",
+  phoneHref: "tel:+966505470772",
+
+  // WhatsApp only
+  whatsapp: "+966 50 260 0068",
+  whatsappHref: "https://wa.me/966502600068",
+
+  // Company email
   email: "info@ruknalmashari.sa",
   emailHref: "mailto:info@ruknalmashari.sa",
-  whatsappHref: "https://wa.me/966502600068",
+
+  // Google Maps
   mapHref:
     "https://www.google.com/maps/search/?api=1&query=Al%20Yasmin%20District%2C%20Anas%20Bin%20Malik%20Road%2C%20Riyadh%2C%20Saudi%20Arabia",
+
   mapEmbed:
     "https://maps.google.com/maps?q=Al%20Yasmin%20District%2C%20Anas%20Bin%20Malik%20Road%2C%20Riyadh%2C%20Saudi%20Arabia&z=13&output=embed",
 };
+

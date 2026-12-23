@@ -1,9 +1,9 @@
-
 "use client";
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
+  contactDetails,
   labels,
   serviceNames,
   serviceSlugs,
@@ -95,14 +95,18 @@ export function MobileNavigation({
     }
   }
 
-  useEffect(() => {
-    return () => {
-      unlockRef.current?.();
-      if (dialogRef.current?.open) {
-        dialogRef.current.close();
-      }
-    };
-  }, []);
+
+useEffect(() => {
+  const dialog = dialogRef.current;
+
+  return () => {
+    unlockRef.current?.();
+
+    if (dialog?.open) {
+      dialog.close();
+    }
+  };
+}, []);
 
   return (
     <div className="mobile-menu rukn-mobile-menu">
@@ -235,6 +239,33 @@ export function MobileNavigation({
             </Link>
 
             <Link
+              href={`/${lang}#projects`}
+              className="rukn-drawer-link"
+              onClick={closeMenu}
+            >
+              <span>{lang === "ar" ? "المشاريع" : "Projects"}</span>
+              <span aria-hidden="true">↗</span>
+            </Link>
+
+            <Link
+              href={`/${lang}#catalogues`}
+              className="rukn-drawer-link"
+              onClick={closeMenu}
+            >
+              <span>{lang === "ar" ? "الكتالوجات" : "Catalogues"}</span>
+              <span aria-hidden="true">↗</span>
+            </Link>
+
+            <Link
+              href={`/${lang}/careers`}
+              className="rukn-drawer-link"
+              onClick={closeMenu}
+            >
+              <span>{lang === "ar" ? "الوظائف" : "Careers"}</span>
+              <span aria-hidden="true">↗</span>
+            </Link>
+
+            <Link
               href={`/${lang}#contact`}
               className="rukn-drawer-link"
               onClick={closeMenu}
@@ -258,7 +289,7 @@ export function MobileNavigation({
 
           <div className="rukn-drawer-footer">
             <a
-              href="https://wa.me/966502600068"
+              href={contactDetails.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               className="rukn-drawer-whatsapp"
