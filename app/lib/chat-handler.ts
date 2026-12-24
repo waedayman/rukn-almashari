@@ -32,9 +32,6 @@ export type ChatHandlerDependencies = {
   model?: string;
   rateLimit: (request: Request) => Promise<RateLimitResult>;
   generate: (input: ChatInput & { model: string; apiKey: string }) => Promise<ChatResult>;
-  guide?: (input: ChatInput) => ChatResult;
-  guideRateLimit?: (request: Request) => Promise<RateLimitResult>;
-  onGuide?: (reason: ChatErrorCode) => void;
 };
 
 const ambiguousMessages = new Set([
@@ -68,7 +65,6 @@ type ChatErrorCode =
   | "MODEL_TIMEOUT"
   | "MODEL_PROVIDER_TIMEOUT"
   | "MODEL_RATE_LIMITED"
-  | "MODEL_AUTH_ERROR"
   | "MODEL_ERROR"
   | "EMPTY_RESPONSE"
   | "INCOMPLETE_RESPONSE";
@@ -85,7 +81,7 @@ class RequestError extends Error {
 
 function jsonResponse(
   status: number,
-  body: { error: ChatErrorCode } | { reply: string; mode: "gemini" | "guide" },
+  body: { error: ChatErrorCode } | { reply: string },
   headers?: HeadersInit,
 ) {
   return Response.json(body, {
@@ -282,9 +278,6 @@ function classifyModelError(error: unknown): {
   ) {
     return { status: 504, code: "MODEL_TIMEOUT" };
   }
-  if (status === 401 || status === 403 || providerCode.includes("PERMISSION_DENIED") || /api.?key.{0,30}(invalid|not valid|expired)/i.test(message)) {
-    return { status: 503, code: "MODEL_AUTH_ERROR" };
-  }
   if (status === 429 || providerCode.includes("RESOURCE_EXHAUSTED")) {
     return { status: 503, code: "MODEL_RATE_LIMITED" };
   }
@@ -325,25 +318,7 @@ export async function handleChatRequest(
     }
     const input = parseChatInput(parsed);
 
-    // Never bypass a configured shared limiter for calls to the paid model.
-    // A bounded, non-generative guide is safe when the provider/config is down.
-    async function guideReply(alreadyLimited: boolean, reason: ChatErrorCode) {
-      if (!dependencies.guide || !dependencies.guideRateLimit) return null;
-      if (!alreadyLimited) {
-        const limit = await dependencies.guideRateLimit(request);
-        if (limit.status === "limited") {
-          throw new RequestError(429, "RATE_LIMITED", limit.retryAfterSeconds);
-        }
-        if (limit.status !== "allowed") return null;
-      }
-      const reply = dependencies.guide(input).text.trim();
-      if (reply) dependencies.onGuide?.(reason);
-      return reply ? jsonResponse(200, { reply, mode: "guide" }) : null;
-    }
-
-    if (!dependencies.apiKey?.trim() || !dependencies.model?.trim()) {
-      const fallback = await guideReply(false, "CHAT_UNAVAILABLE");
-      if (fallback) return fallback;
+    if (!dependencies.apiKey || !dependencies.model) {
       throw new RequestError(503, "CHAT_UNAVAILABLE");
     }
 
@@ -352,8 +327,6 @@ export async function handleChatRequest(
       throw new RequestError(429, "RATE_LIMITED", rateLimit.retryAfterSeconds);
     }
     if (rateLimit.status === "unavailable") {
-      const fallback = await guideReply(false, "RATE_LIMIT_UNAVAILABLE");
-      if (fallback) return fallback;
       throw new RequestError(503, "RATE_LIMIT_UNAVAILABLE");
     }
 
@@ -361,25 +334,23 @@ export async function handleChatRequest(
     try {
       result = await dependencies.generate({
         ...input,
-        apiKey: dependencies.apiKey.trim(),
-        model: dependencies.model.trim(),
+        apiKey: dependencies.apiKey,
+        model: dependencies.model,
       });
     } catch (error) {
       const classified = classifyModelError(error);
-      const fallback = await guideReply(true, classified.code);
-      if (fallback) return fallback;
       return jsonResponse(classified.status, { error: classified.code });
     }
 
+    if (result.incomplete) {
+      return jsonResponse(502, { error: "INCOMPLETE_RESPONSE" });
+    }
     const reply = typeof result.text === "string" ? result.text.trim() : "";
-    if (result.incomplete || !reply || reply.length > 8_000) {
-      const reason = result.incomplete || reply ? "INCOMPLETE_RESPONSE" : "EMPTY_RESPONSE";
-      const fallback = await guideReply(true, reason);
-      if (fallback) return fallback;
-      return jsonResponse(502, { error: reason });
+    if (!reply || reply.length > 8_000) {
+      return jsonResponse(502, { error: reply ? "INCOMPLETE_RESPONSE" : "EMPTY_RESPONSE" });
     }
 
-    return jsonResponse(200, { reply, mode: "gemini" });
+    return jsonResponse(200, { reply });
   } catch (error) {
     if (error instanceof RequestError) {
       const headers =

@@ -127,9 +127,3 @@ export async function enforceChatRateLimit(
   if (isServerlessRuntime()) return { status: "unavailable" };
   return localRateLimit(key);
 }
-
-// The company guide makes no external calls. Bound it per process even when
-// distributed Redis is unavailable; this path never enables a Gemini call.
-export async function enforceGuideRateLimit(request: Request): Promise<RateLimitResult> {
-  return localRateLimit("guide:" + getClientAddress(request));
-}

@@ -5,10 +5,8 @@ import {
 } from "@/app/lib/chat-handler";
 import {
   enforceChatRateLimit,
-  enforceGuideRateLimit,
   isRateLimitConfigured,
 } from "@/app/lib/chat-rate-limit";
-import { generateCompanyGuide } from "@/app/lib/chat-guide";
 import { generateGeminiReply } from "@/app/lib/gemini";
 
 export const maxDuration = 20;
@@ -27,13 +25,13 @@ export async function GET(request: Request) {
     );
   }
 
-  const geminiConfigured = Boolean(
-    process.env.GEMINI_API_KEY?.trim() &&
-      process.env.GEMINI_MODEL?.trim() &&
+  const available = Boolean(
+    process.env.GEMINI_API_KEY &&
+      process.env.GEMINI_MODEL &&
       isRateLimitConfigured(),
   );
   return Response.json(
-    { available: true, mode: geminiConfigured ? "gemini" : "guide" },
+    { available },
     {
       headers: {
         "Cache-Control": "no-store",
@@ -48,10 +46,6 @@ export async function POST(request: Request) {
     apiKey: process.env.GEMINI_API_KEY,
     model: process.env.GEMINI_MODEL,
     rateLimit: enforceChatRateLimit,
-    guide: generateCompanyGuide,
-    guideRateLimit: enforceGuideRateLimit,
-    // Log safe status codes only (never credentials, customer messages or provider bodies).
-    onGuide: (reason) => { if (process.env.NODE_ENV === "development") console.warn("[Rukn chat] Guide mode:", reason); },
     generate: (input: ChatInput & { model: string; apiKey: string }) =>
       generateGeminiReply(input),
   });
