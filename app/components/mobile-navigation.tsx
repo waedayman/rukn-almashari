@@ -14,11 +14,13 @@ import {
 type MobileNavigationProps = {
   lang: Locale;
   currentSlug?: ServiceSlug;
+  isCareers?: boolean;
 };
 
 export function MobileNavigation({
   lang,
   currentSlug,
+  isCareers,
 }: MobileNavigationProps) {
   const copy = labels[lang];
   const otherLang: Locale = lang === "ar" ? "en" : "ar";
@@ -276,7 +278,7 @@ useEffect(() => {
 
             <Link
               href={`/${otherLang}${
-                currentSlug ? `/${currentSlug}` : ""
+                isCareers ? "/careers" : currentSlug ? `/${currentSlug}` : ""
               }`}
               hrefLang={otherLang}
               className="rukn-drawer-link"
@@ -318,10 +320,10 @@ useEffect(() => {
           width: 48px;
           height: 48px;
           padding: 0;
-          border: 1px solid rgba(255,255,255,.4);
+          border: 1px solid rgba(248,243,235,.4);
           border-radius: 0;
-          background: rgba(10,25,45,.18);
-          color: #ffffff;
+          background: rgba(48,39,31,.18);
+          color: var(--limestone);
           cursor: pointer;
         }
 
@@ -358,8 +360,8 @@ useEffect(() => {
           box-sizing: border-box !important;
           border: none !important;
           border-radius: 0 !important;
-          background: #f6f3ed !important;
-          color: #0b1735 !important;
+          background: var(--limestone) !important;
+          color: var(--deep-brown) !important;
           overflow: hidden !important;
           z-index: 999999 !important;
         }
@@ -369,7 +371,7 @@ useEffect(() => {
         }
 
         .rukn-mobile-dialog::backdrop {
-          background: rgba(5,15,30,.78);
+          background: rgba(48,39,31,.78);
         }
 
         /* DRAWER LAYOUT */
@@ -395,7 +397,7 @@ useEffect(() => {
           gap: 15px;
           flex-shrink: 0;
           padding-bottom: 22px;
-          border-bottom: 1px solid rgba(11,23,53,.16);
+          border-bottom: 1px solid rgba(48,39,31,.16);
         }
 
         .rukn-drawer-brand {
@@ -406,14 +408,14 @@ useEffect(() => {
         }
 
         .rukn-drawer-eyebrow {
-          color: #aa8c5d;
+          color: var(--deep-brown);
           font-size: 10px;
           letter-spacing: 2px;
           font-weight: 700;
         }
 
         .rukn-drawer-brand strong {
-          color: #0b1735;
+          color: var(--deep-brown);
           font-size: clamp(16px, 4vw, 21px);
           font-weight: 700;
           line-height: 1.4;
@@ -426,9 +428,9 @@ useEffect(() => {
           flex-shrink: 0;
           width: 46px;
           height: 46px;
-          border: 1px solid rgba(11,23,53,.25);
+          border: 1px solid rgba(48,39,31,.25);
           background: transparent;
-          color: #0b1735;
+          color: var(--deep-brown);
           cursor: pointer;
         }
 
@@ -455,11 +457,11 @@ useEffect(() => {
           min-height: 52px;
           padding: 12px 4px;
           box-sizing: border-box;
-          color: #0b1735;
+          color: var(--deep-brown);
           font-size: 17px;
           font-weight: 600;
           text-decoration: none;
-          border-bottom: 1px solid rgba(11,23,53,.08);
+          border-bottom: 1px solid rgba(48,39,31,.08);
         }
 
         .rukn-drawer-section {
@@ -468,7 +470,7 @@ useEffect(() => {
           gap: 14px;
           margin-top: 22px;
           margin-bottom: 12px;
-          color: #a58b60;
+          color: var(--deep-brown);
           font-size: 12px;
           font-weight: 700;
           letter-spacing: 1px;
@@ -485,15 +487,15 @@ useEffect(() => {
           gap: 13px;
           min-height: 61px;
           padding: 12px 4px;
-          color: #0b1735;
+          color: var(--deep-brown);
           text-decoration: none;
-          border-bottom: 1px solid rgba(11,23,53,.10);
+          border-bottom: 1px solid rgba(48,39,31,.10);
           box-sizing: border-box;
         }
 
         .rukn-service-number {
           flex-shrink: 0;
-          color: #aa8c5d;
+          color: var(--deep-brown);
           font-size: 12px;
           font-weight: 700;
         }
@@ -509,19 +511,19 @@ useEffect(() => {
 
         .rukn-service-arrow {
           flex-shrink: 0;
-          color: #aa8c5d;
+          color: var(--deep-brown);
           font-size: 17px;
         }
 
         .rukn-drawer-service[aria-current="page"] {
-          background: rgba(185,154,104,.13);
+          background: rgba(166,123,76,.13);
         }
 
         .rukn-drawer-divider {
           height: 1px;
           flex-shrink: 0;
           margin: 22px 0 8px;
-          background: rgba(11,23,53,.15);
+          background: rgba(48,39,31,.15);
         }
 
         /* FOOTER */
@@ -532,8 +534,8 @@ useEffect(() => {
           gap: 13px;
           flex-shrink: 0;
           padding-top: 14px;
-          border-top: 1px solid rgba(11,23,53,.12);
-          background: #f6f3ed;
+          border-top: 1px solid rgba(48,39,31,.12);
+          background: var(--limestone);
         }
 
         .rukn-drawer-whatsapp {
@@ -544,8 +546,8 @@ useEffect(() => {
           min-height: 52px;
           padding: 0 20px;
           box-sizing: border-box;
-          background: #0b1735;
-          color: #ffffff;
+          background: var(--deep-brown);
+          color: var(--limestone);
           font-size: 15px;
           font-weight: 700;
           text-decoration: none;
@@ -553,13 +555,13 @@ useEffect(() => {
 
         .rukn-drawer-footer-note {
           text-align: center;
-          color: #6f746f;
+          color: var(--deep-brown);
           font-size: 12px;
         }
 
         .rukn-drawer a:focus-visible,
         .rukn-drawer button:focus-visible {
-          outline: 2px solid #aa8c5d;
+          outline: 2px solid var(--deep-brown);
           outline-offset: 3px;
         }
 

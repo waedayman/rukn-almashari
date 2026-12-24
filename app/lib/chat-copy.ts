@@ -12,6 +12,7 @@ export type ChatErrorCode =
   | "MODEL_TIMEOUT"
   | "MODEL_PROVIDER_TIMEOUT"
   | "MODEL_RATE_LIMITED"
+  | "MODEL_AUTH_ERROR"
   | "MODEL_ERROR"
   | "EMPTY_RESPONSE"
   | "INCOMPLETE_RESPONSE"
@@ -26,6 +27,10 @@ export const chatCopy = {
     welcome:
       "مرحباً بك. أنا مساعد ركن الذكي. يمكنني مساعدتك في التعرف على خدماتنا ومعلومات التواصل.",
     intro: "مساعد ذكي للتعريف بخدمات الشركة ومعلوماتها",
+    guideName: "دليل معلومات ركن",
+    guideIntro: "دليل خدمات الشركة ومعلومات التواصل",
+    guideNotice: "وضع دليل المعلومات: خدمة Gemini غير متاحة حالياً. يمكنك السؤال عن الخدمات ومعلومات الشركة المؤكدة.",
+    guidePrivacy: "قد تُرسل رسالتك إلى Gemini عند عودة الخدمة. لا تشارك معلومات شخصية أو سرية.",
     inputLabel: "اكتب رسالتك",
     placeholder: "اكتب سؤالك هنا…",
     send: "إرسال الرسالة",
@@ -60,6 +65,7 @@ export const chatCopy = {
         "انتهت مهلة استجابة خدمة الذكاء الاصطناعي. حاول مرة أخرى بعد قليل.",
       MODEL_RATE_LIMITED:
         "خدمة الذكاء الاصطناعي مشغولة حالياً. حاول بعد قليل أو تواصل معنا مباشرة.",
+      MODEL_AUTH_ERROR: "تعذر الاتصال بخدمة الذكاء الاصطناعي. حاول لاحقاً أو تواصل معنا مباشرة.",
       MODEL_ERROR:
         "تعذر الحصول على رد موثوق حالياً. حاول مرة أخرى أو تواصل معنا مباشرة.",
       EMPTY_RESPONSE: "لم يصل رد مكتمل. حاول مرة أخرى.",
@@ -75,6 +81,10 @@ export const chatCopy = {
     welcome:
       "Welcome. I’m Rukn AI Assistant. I can help with information about our services and how to contact us.",
     intro: "A helpful guide to our services and company information",
+    guideName: "Rukn information guide",
+    guideIntro: "Guide to our services and contact details",
+    guideNotice: "Information guide mode: Gemini is currently unavailable. You can still ask about our services and confirmed company information.",
+    guidePrivacy: "Your messages may be sent to Gemini when available. Avoid sharing personal or confidential information.",
     inputLabel: "Write your message",
     placeholder: "Type your question…",
     send: "Send message",
@@ -108,6 +118,7 @@ export const chatCopy = {
         "Google's AI service returned a gateway timeout. Please try again shortly.",
       MODEL_RATE_LIMITED:
         "The AI service is busy right now. Try shortly or contact us directly.",
+      MODEL_AUTH_ERROR: "The AI service could not be accessed. Try later or contact us directly.",
       MODEL_ERROR:
         "We couldn’t get a reliable reply right now. Try again or contact us directly.",
       EMPTY_RESPONSE: "No complete reply was received. Please try again.",
@@ -124,6 +135,10 @@ export const chatCopy = {
     reset: string;
     welcome: string;
     intro: string;
+    guideName: string;
+    guideIntro: string;
+    guideNotice: string;
+    guidePrivacy: string;
     inputLabel: string;
     placeholder: string;
     send: string;

@@ -1,0 +1,755 @@
+/* RUKN V2 — CINEMATIC SAUDI PRESTIGE
+   Presentation layer only. Data, routes and API behavior remain in the original source. */
+:root {
+  --navy: var(--deep-brown);
+  --navy-deep: var(--deep-brown);
+  --ink: var(--deep-brown);
+  --muted: var(--deep-brown);
+  --gold: var(--bronze);
+  --teal: var(--bronze);
+  --sand: var(--desert-sand);
+  --paper: var(--limestone);
+  --line: var(--desert-sand);
+}
+html, body, .site-frame { background: var(--paper); }
+.site-frame { overflow-x: clip; }
+.page-width { width: min(1420px, calc(100% - clamp(36px, 8vw, 160px))) !important; }
+.section-pad { padding-block: clamp(84px, 10vw, 164px); }
+
+/* Floating, restrained navigation – replace all legacy over-scaled logo behavior. */
+.site-header, .site-header.site-header-scrolled {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 70 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: rgba(48,39,31,.94) !important;
+  backdrop-filter: blur(24px) saturate(120%);
+  box-shadow: 0 1px 0 rgba(248,243,235,.1);
+}
+.header-inner {
+  width: min(1500px, calc(100% - 60px)) !important;
+  min-height: 96px !important;
+  padding: 8px 0 !important;
+  gap: clamp(14px, 2vw, 28px) !important;
+}
+.brand { display: flex !important; align-items: center !important; min-width: 0; max-width: 280px !important; gap: 12px; }
+.brand-logo-frame {
+  display: block !important;
+  width: 94px !important;
+  height: 80px !important;
+  flex: 0 0 94px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: var(--limestone) !important;
+  border-radius: 3px;
+  isolation: isolate;
+}
+.brand-logo {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+  filter: none !important;
+}
+.site-header .brand-name, .site-header-scrolled .brand-name {
+  display: block !important;
+  color: var(--limestone) !important;
+  max-width: 170px;
+  line-height: 1.4;
+  font-size: 11px;
+  letter-spacing: .015em;
+}
+.site-header .nav-link, .site-header-scrolled .nav-link, .site-header .language-link, .site-header-scrolled .language-link {
+  color: rgba(248,243,235,.88) !important;
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+.site-header .nav-link:hover, .site-header .nav-link.active { color: var(--desert-sand) !important; }
+.desktop-nav { gap: clamp(9px, 1.05vw, 20px); }
+.header-actions { gap: 15px; }
+.site-header .header-actions .button-light {
+  background: transparent !important;
+  border: 1px solid rgba(214,194,170,.75) !important;
+  color: var(--desert-sand) !important;
+  border-radius: 999px !important;
+  min-height: 42px;
+  padding: 0 19px;
+}
+.services-dropdown-menu { background: var(--deep-brown) !important; border-color: var(--deep-brown) !important; }
+.services-dropdown-menu a { color: var(--limestone) !important; }
+.services-dropdown-menu a:hover { background: var(--deep-brown); }
+
+/* Immersive film-still hero: original V2 asset, not represented as a company project. */
+.hero.v2-cinematic-hero {
+  min-height: min(890px, 92svh) !important;
+  min-height: max(680px, min(890px, 92svh)) !important;
+  background: var(--deep-brown);
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.v2-cinematic-hero .hero-image { inset: 0; z-index: -2; }
+.v2-hero-visual { object-fit: cover; object-position: 64% center; transform: scale(1.03); animation: v2-drift 22s ease-in-out infinite alternate; }
+.v2-cinematic-hero .hero-shade,
+.site-frame[dir="rtl"] .v2-cinematic-hero .hero-shade {
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(48,39,31,.94) 0%, rgba(48,39,31,.77) 28%, rgba(48,39,31,.30) 67%, rgba(48,39,31,.17) 100%), linear-gradient(0deg,rgba(48,39,31,.7),transparent 32%) !important;
+}
+.site-frame[dir="rtl"] .v2-cinematic-hero .hero-shade { background: linear-gradient(270deg, rgba(48,39,31,.93) 0%, rgba(48,39,31,.78) 30%, rgba(48,39,31,.25) 75%, rgba(48,39,31,.12) 100%), linear-gradient(0deg,rgba(48,39,31,.7),transparent 36%) !important; }
+.v2-cinematic-hero .hero-content {
+  width: min(1420px, calc(100% - clamp(36px, 8vw, 160px))) !important;
+  padding: clamp(110px, 12vh, 175px) 0 clamp(130px, 15vh, 180px) !important;
+  z-index: 2;
+}
+.v2-cinematic-hero h1, .site-frame[dir="rtl"] .v2-cinematic-hero h1 {
+  max-width: 930px !important;
+  margin: 0;
+  font-size: clamp(54px, 7.4vw, 114px) !important;
+  line-height: 1.07 !important;
+  letter-spacing: -.055em !important;
+  font-weight: 500;
+  white-space: pre-line;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.site-frame[dir="rtl"] .v2-cinematic-hero h1 { font-size: clamp(48px, 5.5vw, 88px) !important; line-height: 1.35 !important; letter-spacing: 0 !important; }
+.v2-cinematic-hero .eyebrow { font-size: 12px; letter-spacing: .24em; color: var(--desert-sand); margin-bottom: 22px; }
+.v2-cinematic-hero .hero-intro {
+  max-width: 620px !important;
+  font-size: clamp(15px, 1.15vw, 18px) !important;
+  line-height: 1.9;
+  color: rgba(248,243,235,.83);
+  margin: 30px 0 35px;
+}
+.v2-cinematic-hero .hero-actions { gap: 15px 26px; }
+.v2-cinematic-hero .hero-actions .button-light { background: var(--desert-sand); color: var(--deep-brown); border-radius: 999px; padding: 0 27px; min-height: 55px; }
+.v2-cinematic-hero .hero-actions .button-light:hover { background: var(--desert-sand); }
+.v2-cinematic-hero .text-link { color: var(--limestone) !important; }
+.v2-cinematic-hero .hero-location { color: var(--desert-sand); }
+.v2-hero-index { position: absolute; bottom: 40px; inset-inline-end: clamp(30px, 6vw, 100px); font-size: 11px; color: rgba(248,243,235,.65); letter-spacing: .24em; }
+.v2-cinematic-hero .hero-bottom-line { border-top-color: rgba(248,243,235,.26); }
+.v2-editorial-ribbon {
+  display: flex; align-items: center; justify-content: center; gap: clamp(12px, 2.2vw, 35px); flex-wrap: wrap;
+  padding: 20px 25px; background: var(--bronze); color: var(--deep-brown); font-size: clamp(10px, 1vw, 13px);
+  letter-spacing: .10em; font-weight: 700;
+}
+.v2-editorial-ribbon span:nth-child(even) { opacity: .7; font-size: 10px; }
+@keyframes v2-drift { from { transform: scale(1.03) translateX(0); } to { transform: scale(1.10) translateX(-1.2%); } }
+
+/* Architectural editorial section language */
+.about-section { background: var(--limestone) !important; }
+.about-grid { gap: clamp(40px, 8vw, 135px); align-items: center; }
+.about-copy h2, .section-heading h2, .reasons-heading h2, .capabilities-heading h2 { letter-spacing: -.04em; text-wrap: balance; }
+.experience-card { border: 1px solid var(--desert-sand) !important; background: var(--limestone) !important; border-radius: 2px; box-shadow: 18px 18px 0 var(--desert-sand); }
+.services-section { background: var(--limestone) !important; }
+.service-grid { gap: clamp(12px, 2vw, 28px) !important; }
+.service-card { border-radius: 4px !important; overflow: hidden !important; }
+.service-card-image { border-radius: 4px !important; }
+.service-card-shade { background: linear-gradient(0deg,rgba(48,39,31,.88),rgba(48,39,31,.10) 60%) !important; }
+.service-card-content { padding: 25px !important; }
+.service-card-content h3 { font-weight: 500; }
+.service-index { color: var(--desert-sand) !important; }
+.capabilities-section { background: var(--limestone) !important; }
+.process-section { background: var(--deep-brown) !important; }
+.reasons-section { background: var(--limestone) !important; }
+.rukn-materials-projects { background: var(--deep-brown) !important; }
+.rukn-materials-catalogues { background: var(--limestone) !important; }
+.site-footer { background: var(--deep-brown) !important; }
+
+/* Service pages remain fully functional, with a unified V2 editorial treatment. */
+.service-page .service-hero { background: var(--deep-brown); }
+.service-page .service-hero-image .cover-image { filter: saturate(.82) contrast(1.03); }
+.rukn-service-story { background: var(--limestone) !important; }
+.rukn-service-applications { background: var(--deep-brown) !important; }
+.rukn-service-technical { background: var(--limestone) !important; }
+
+@media (max-width: 1180px) {
+  .site-header .brand-name { display: none !important; }
+  .header-inner { width: calc(100% - 40px) !important; }
+  .desktop-nav { gap: 11px; }
+}
+@media (max-width: 980px) {
+  .site-header, .site-header.site-header-scrolled { margin: 0 !important; }
+  .header-inner {
+    width: calc(100% - 36px) !important;
+    min-height: 90px !important;
+    max-height: 90px !important;
+    padding: 6px 0 !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+  .brand { max-width: calc(100% - 80px) !important; }
+  .brand-logo-frame {
+    width: 94px !important; height: 78px !important;
+    flex: 0 0 94px !important; overflow: hidden !important;
+  }
+  .brand-logo { width: 100% !important; height: 100% !important; transform: none !important; }
+  .site-header .brand-name { display: none !important; }
+  .desktop-nav, .header-actions { display: none !important; }
+  .mobile-menu, .mobile-menu.rukn-mobile-menu { display: block !important; flex: 0 0 auto !important; }
+  .v2-cinematic-hero .hero-content { padding-top: 110px !important; padding-bottom: 130px !important; }
+  .v2-cinematic-hero h1, .site-frame[dir="rtl"] .v2-cinematic-hero h1 {
+    font-size: clamp(40px, 7vw, 73px) !important; line-height: 1.26 !important;
+  }
+}
+@media (max-width: 600px) {
+  html, body, .site-frame { max-width: 100% !important; overflow-x: clip; }
+  .page-width { width: calc(100% - 38px) !important; }
+  .header-inner { width: calc(100% - 28px) !important; }
+  .brand-logo-frame { width: 88px !important; height: 73px !important; flex-basis: 88px !important; }
+  .hero.v2-cinematic-hero { min-height: 760px !important; min-height: 90svh !important; }
+  .v2-cinematic-hero .hero-content { width: calc(100% - 42px) !important; padding-top: 80px !important; padding-bottom: 155px !important; }
+  .v2-cinematic-hero h1, .site-frame[dir="rtl"] .v2-cinematic-hero h1 {
+    max-width: 100% !important;
+    font-size: clamp(34px, 9vw, 47px) !important;
+    line-height: 1.3 !important;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .v2-cinematic-hero .hero-intro { font-size: 14px !important; max-width: 100% !important; }
+  .v2-cinematic-hero .hero-actions { align-items: flex-start; gap: 13px; }
+  .v2-cinematic-hero .hero-actions .button-light { min-height: 50px; padding-inline: 20px; }
+  .v2-cinematic-hero .hero-location { display: none; }
+  .v2-hero-index { display: none; }
+  .v2-cinematic-hero .hero-bottom-line { bottom: 20px; }
+  .v2-editorial-ribbon { gap: 11px; padding: 14px; }
+  .v2-editorial-ribbon span:nth-child(even) { display: none; }
+  .v2-editorial-ribbon span { font-size: 10px; }
+  .experience-card { box-shadow: 8px 8px 0 var(--desert-sand); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-hero-visual { animation: none !important; transform: none !important; }
+}
+
+/* DESERT LUXURY — shared design system, all localized routes.
+   Warm desert stone, deep date-brown, clay bronze and restrained water tones. */
+:root {
+  --navy: var(--deep-brown); --navy-deep: var(--deep-brown); --ink: var(--deep-brown);
+  --muted: var(--deep-brown); --gold: var(--bronze); --teal: var(--bronze);
+  --sand: var(--desert-sand); --paper: var(--limestone); --line: var(--desert-sand);
+  --desert-cream: var(--limestone); --desert-stone: var(--desert-sand); --desert-bronze: var(--bronze);
+}
+body { color: var(--ink); }
+.site-header, .site-header.site-header-scrolled { background: rgba(248,243,235,.97) !important; box-shadow: 0 1px 0 var(--desert-sand); }
+.site-header .brand-name, .site-header-scrolled .brand-name { color: var(--ink) !important; }
+.brand-logo-frame { background: transparent !important; }
+.site-header .nav-link, .site-header-scrolled .nav-link, .site-header .language-link, .site-header-scrolled .language-link { color: var(--ink) !important; }
+.site-header .nav-link:hover, .site-header .nav-link.active { color: var(--desert-bronze) !important; }
+.site-header .header-actions .button-light { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--desert-cream) !important; border-radius: 3px !important; }
+.services-dropdown-menu { background: var(--desert-cream) !important; border-color: var(--line) !important; }
+.services-dropdown-menu a { color: var(--ink) !important; }
+.services-dropdown-menu a:hover, .services-dropdown-menu a.active { background: var(--desert-stone) !important; }
+.site-frame .rukn-mobile-menu .rukn-menu-button { color: var(--ink) !important; border-color: var(--line) !important; background: transparent !important; }
+.site-frame .rukn-mobile-menu .rukn-hamburger span { background: var(--ink) !important; }
+.hero.v2-cinematic-hero { background: var(--deep-brown); min-height: max(650px, min(850px, 86svh)) !important; }
+.v2-cinematic-hero .hero-shade { background: linear-gradient(90deg,rgba(48,39,31,.89),rgba(48,39,31,.62) 38%,rgba(48,39,31,.08) 85%),linear-gradient(0deg,rgba(48,39,31,.55),transparent 30%) !important; }
+.site-frame[dir="rtl"] .v2-cinematic-hero .hero-shade { background: linear-gradient(270deg,rgba(48,39,31,.89),rgba(48,39,31,.62) 38%,rgba(48,39,31,.08) 85%),linear-gradient(0deg,rgba(48,39,31,.55),transparent 30%) !important; }
+.site-frame[dir="ltr"] :is(.v2-cinematic-hero h1,.about-copy h2,.section-heading h2,.capabilities-heading h2,.reasons-heading h2,.service-hero h1,.rukn-service-editorial h2,.careers-page h1,.rukn-materials-projects h2,.rukn-materials-catalogues h2,.contact-cta-banner h2,.service-cta h2) { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.035em; }
+.v2-cinematic-hero h1 { max-width: 850px !important; }
+.v2-cinematic-hero .hero-actions .button-light, .button-light { border-radius: 2px !important; }
+.v2-cinematic-hero .hero-actions .button-light { background: var(--desert-sand) !important; color: var(--deep-brown) !important; }
+.v2-editorial-ribbon { background: var(--desert-sand); color: var(--deep-brown); border-bottom: 1px solid var(--desert-sand); }
+.about-section, .reasons-section, .capabilities-section, .rukn-service-story, .contact-section { background: var(--paper) !important; }
+.about-grid { align-items: stretch; }
+.experience-card { background: var(--deep-brown) url('/images/hero/desert-water-detail.webp') center / cover no-repeat !important; border: 0 !important; border-radius: 0; box-shadow: none !important; isolation:isolate; }
+.experience-card::before { inset:0; width:auto; height:auto; border:none; border-radius:0; box-shadow:none; background:linear-gradient(140deg,rgba(48,39,31,.88),rgba(48,39,31,.33)); z-index:-1; }
+.experience-mark, .experience-card p { color: var(--limestone) !important; }
+.experience-card small { color: var(--limestone) !important; }
+.experience-plus { color: var(--desert-sand) !important; }
+.services-section { background: var(--desert-stone) !important; }
+.service-grid { grid-template-columns: repeat(3,minmax(0,1fr)) !important; grid-template-rows: auto !important; align-items: stretch; gap: 24px !important; }
+.service-card { grid-column:auto !important; grid-row:auto !important; display:flex !important; flex-direction:column; min-height:0 !important; background:var(--desert-cream) !important; border: 1px solid var(--desert-sand) !important; border-radius:0 !important; overflow:hidden; }
+.service-card:first-child { grid-column:span 2 !important; }
+.service-card-image { height:auto !important; min-height:0 !important; aspect-ratio: 16/10; border-radius:0 !important; flex:none; }
+.service-card:first-child .service-card-image { aspect-ratio: 16/6.5; }
+.service-card-content { position:relative !important; inset:auto !important; background:var(--desert-cream); color:var(--ink) !important; padding:clamp(18px,2vw,30px) !important; flex:1; display:flex; flex-direction:column; align-items:flex-start; }
+.service-card-content h3 { color:var(--ink) !important; font-size:clamp(22px,2.2vw,34px); line-height:1.25; margin:0 0 12px; text-shadow:none !important; }
+.desert-service-description { color:var(--muted); line-height:1.75; font-size:14px; margin:0 0 20px; }
+.service-card-content .service-card-link { color:var(--desert-bronze) !important; text-shadow:none !important; margin-top:auto; }
+.service-card .reference-tag { display: inline-block; top:auto; bottom:10px; background:rgba(48,39,31,.79); color:var(--limestone); }
+.image-disclaimer { grid-column:1/-1 !important; color:var(--muted); }
+.process-section, .rukn-materials-projects, .rukn-service-applications, .site-footer, .contact-cta-banner, .service-cta { background:var(--navy) !important; }
+.rukn-materials-catalogues, .rukn-service-technical, .map-panel { background:var(--desert-stone) !important; }
+.rukn-materials-cta, .chat-launcher, .chat-header, .chat-send-button, .button-dark { background:var(--ink) !important; color:var(--limestone) !important; }
+.chat-launcher:hover, .chat-send-button:hover:not(:disabled), .button-dark:hover { background:var(--deep-brown) !important; }
+.chat-panel { background:var(--paper); }
+.chat-bubble { border-color:var(--line); }
+.chat-message-user .chat-bubble { background:var(--ink); color:var(--limestone); }
+.service-page .service-hero { background: var(--navy-deep); min-height:clamp(520px,70svh,760px); }
+.service-page .service-hero-image .cover-image { filter:none; object-position:center; }
+.service-hero-shade { background:linear-gradient(0deg,rgba(48,39,31,.88),rgba(48,39,31,.38) 62%,rgba(48,39,31,.13)) !important; }
+.service-hero-content { padding-block:clamp(50px,9vw,125px) 85px !important; }
+.service-hero .eyebrow { color:var(--desert-sand); }
+.rukn-service-editorial { --service-ink:var(--ink) !important; --service-gold:var(--desert-bronze) !important; }
+.rukn-service-story-aside { border-inline-start-color:var(--desert-bronze) !important; }
+.rukn-service-delivery { background:var(--desert-cream) !important; }
+.rukn-delivery-grid { background:var(--line) !important; border-color:var(--line) !important; }
+.rukn-delivery-item { background:var(--paper) !important; }
+.rukn-technical-diagram { background:var(--navy) !important; }
+.related-services-section { background:var(--desert-cream); }
+.desert-careers-hero { background:linear-gradient(90deg,rgba(48,39,31,.88),rgba(48,39,31,.45)),url('/images/hero/desert-luxury.webp') center / cover; color: var(--limestone); }
+.desert-careers-body { background:var(--desert-stone); }
+.desert-careers-form { box-shadow:0 18px 55px rgba(48,39,31,.09); }
+.desert-careers-form input:not([type="checkbox"]), .desert-careers-form textarea { background:var(--paper) !important; border-radius:0 !important; }
+@media(max-width:980px) {
+  .service-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .service-card:first-child { grid-column:span 2 !important; }
+}
+@media(max-width:600px) {
+  .service-grid { grid-template-columns: minmax(0,1fr) !important; gap:18px !important; }
+  .service-card:first-child { grid-column:auto !important; }
+  .service-card:first-child .service-card-image { aspect-ratio:16/10; }
+  .hero.v2-cinematic-hero { min-height:max(640px,85svh) !important; }
+  .v2-cinematic-hero .hero-content { padding-block:65px 100px !important; }
+  .v2-cinematic-hero .hero-shade, .site-frame[dir="rtl"] .v2-cinematic-hero .hero-shade { background:linear-gradient(0deg,rgba(48,39,31,.91),rgba(48,39,31,.56) 65%,rgba(48,39,31,.30)) !important; }
+  .v2-cinematic-hero h1,.site-frame[dir="rtl"] .v2-cinematic-hero h1 { font-size:clamp(37px,10vw,52px) !important; }
+  .v2-cinematic-hero .hero-bottom-line { font-size:9px; }
+  .service-hero-disclaimer { inset-inline-start:19px; max-width:calc(100% - 38px); }
+  .service-hero-content { padding-block:40px 75px !important; }
+}
+@media(prefers-reduced-motion:reduce) { .service-card,.service-card .cover-image { transition:none !important; } }
+.image-disclaimer { grid-row:auto !important; min-height:0 !important; padding:14px 0 0 !important; align-items:start; border-color:var(--line) !important; }
+/* Keep concept attribution visible rather than the legacy hidden footer label. */
+.v2-cinematic-hero .hero-bottom-line { direction:inherit; justify-content:flex-start; color:var(--limestone); bottom:26px; pointer-events:none; }
+.v2-cinematic-hero .hero-bottom-line span:last-child { display:block !important; direction:inherit; letter-spacing:0; max-width:70%; font-size:11px; line-height:1.5; }
+.service-page .service-hero .reference-tag { background:rgba(48,39,31,.88); color:var(--limestone); }
+.service-page .service-hero .button-light { background:var(--desert-sand); color:var(--deep-brown); }
+@media(max-width:600px) {
+  .v2-cinematic-hero .hero-bottom-line { bottom:26px; }
+  .v2-cinematic-hero .hero-bottom-line span:last-child { font-size:10px; max-width:72%; }
+}
+/* Use the bilingual font's glyph coverage for directional icons in English. */
+.site-frame[dir="ltr"] :is(.button,.text-link,.service-card-link,.related-services-list a,.rukn-materials-outline-link,.rukn-materials-cta) > span[aria-hidden="true"] { font-family:var(--font-ibm-plex-sans-arabic), "Segoe UI Symbol", sans-serif; }
+
+/* =============================================================
+   DESERT LUXURY — CINEMATIC REFERENCE RESTORATION
+   Centered typography, floating glass nav and gold brand artwork.
+   The dark architectural treatment is intentional; the new sandstone
+   imagery and warm material palette carry through the complete site.
+   ============================================================= */
+:root {
+  --cinematic-night: var(--deep-brown);
+  --cinematic-glass: rgba(48,39,31,.82);
+  --cinematic-gold: var(--desert-sand);
+  --cinematic-cream: var(--limestone);
+}
+html { scroll-padding-top: 126px; }
+.site-header, .site-header.site-header-scrolled {
+  position: fixed !important;
+  top: clamp(12px, 2.6vh, 26px) !important;
+  inset-inline: 4vw !important;
+  bottom: auto !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border: 1px solid rgba(248,243,235,.24) !important;
+  border-radius: 22px !important;
+  background: var(--cinematic-glass) !important;
+  backdrop-filter: blur(22px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(110%);
+  box-shadow: 0 12px 36px rgba(48,39,31,.16) !important;
+  z-index: 80 !important;
+}
+.site-header.site-header-scrolled { background: rgba(48,39,31,.96) !important; }
+.site-header .header-inner, .site-header-scrolled .header-inner {
+  width: 100% !important;
+  min-height: 94px !important;
+  height: auto !important;
+  max-height: none !important;
+  padding: 7px clamp(17px,1.7vw,32px) !important;
+  margin: 0 !important;
+  gap: clamp(13px,2vw,30px) !important;
+}
+.site-header .brand { gap: 12px; max-width: 290px !important; }
+.site-header .brand-logo-frame {
+  width: 80px !important; height: 80px !important; flex: 0 0 80px !important;
+  border-radius: 0 !important; background: transparent !important; overflow: hidden !important;
+}
+.site-header .brand-logo, .site-footer .footer-logo {
+  position: static !important; inset: auto !important; transform: none !important;
+  display: block !important; width: 100% !important; height: 100% !important;
+  object-fit: contain !important; max-width: 100% !important;
+  filter: none !important; background: transparent !important;
+}
+.site-footer .footer-logo-frame { width: 106px !important; height: 112px !important; flex: 0 0 106px !important; background: transparent !important; }
+.site-header .brand-name, .site-header-scrolled .brand-name { color: var(--limestone) !important; font-size: 12px; font-weight: 600; }
+.site-header .nav-link, .site-header .language-link, .site-header-scrolled .nav-link, .site-header-scrolled .language-link {
+  color: rgba(248,243,235,.90) !important; font-size: clamp(12px,.9vw,15px); font-weight: 600;
+}
+.site-header .nav-link.active, .site-header .nav-link:hover, .site-header .language-link:hover { color: var(--cinematic-gold) !important; }
+.site-header .header-actions .button-light {
+  color: var(--cinematic-gold) !important; background: transparent !important;
+  border: 1px solid rgba(214,194,170,.65) !important; border-radius: 999px !important;
+  min-height: 48px; padding-inline: 24px; font-size: 13px;
+}
+.site-header .header-actions .button-light:hover { color: var(--deep-brown) !important; background: var(--cinematic-gold) !important; }
+.site-header .services-dropdown-menu { background: var(--deep-brown) !important; border-color: rgba(214,194,170,.25) !important; border-radius: 10px; }
+.site-header .services-dropdown-menu a { color: var(--limestone) !important; }
+.site-header .services-dropdown-menu a:hover, .site-header .services-dropdown-menu a.active { color: var(--cinematic-gold)!important; background: rgba(248,243,235,.06) !important; }
+.site-header .rukn-mobile-menu .rukn-menu-button { border-color:rgba(248,243,235,.4) !important; color:var(--limestone) !important; border-radius:10px; }
+.site-header .rukn-mobile-menu .rukn-hamburger span { background:var(--limestone) !important; }
+
+.hero.v2-cinematic-hero {
+  display:flex !important; align-items:center !important; justify-content:center !important;
+  min-height: max(760px,100svh) !important; background: var(--cinematic-night) !important;
+  position:relative; isolation:isolate; overflow:hidden;
+}
+.v2-cinematic-hero::after { display:none !important; }
+.v2-cinematic-hero .hero-image { inset:0; z-index:-2; }
+.v2-cinematic-hero .v2-hero-visual { object-position: 50% 52%; }
+.v2-cinematic-hero .hero-shade, .site-frame[dir="rtl"] .v2-cinematic-hero .hero-shade {
+  background: linear-gradient(180deg,rgba(48,39,31,.36) 0%,rgba(48,39,31,.28) 18%,rgba(48,39,31,.48) 58%,rgba(48,39,31,.77) 100%),
+              radial-gradient(ellipse at 50% 53%,rgba(48,39,31,.44),rgba(48,39,31,.07) 77%) !important;
+}
+.v2-cinematic-hero .hero-content, .site-frame[dir="rtl"] .v2-cinematic-hero .hero-content {
+  width:min(1500px,calc(100% - 90px)) !important;
+  padding: clamp(166px,17vh,220px) 0 clamp(110px,12vh,145px) !important;
+  margin-inline:auto !important; text-align:center !important;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:2;
+}
+.v2-cinematic-hero .hero-content .eyebrow { color:var(--desert-sand) !important; margin:0 0 24px !important; font-size:clamp(13px,1vw,18px); letter-spacing:.15em; }
+.site-frame[dir="rtl"] .v2-cinematic-hero .hero-content .eyebrow { letter-spacing:0; }
+.site-frame[dir="ltr"] .v2-cinematic-hero .cinematic-headline,
+.site-frame[dir="rtl"] .v2-cinematic-hero .cinematic-headline {
+  display:flex; flex-direction:column; gap: clamp(0px,.45vw,8px);
+  margin:0 auto !important; max-width:1250px !important; width:100%;
+  font-weight:600 !important; line-height:1.16 !important;
+  font-size:clamp(52px,5.65vw,110px) !important; letter-spacing:-.055em !important;
+  color:var(--limestone) !important; text-align:center !important; text-wrap:balance; white-space:normal; overflow-wrap:normal; text-shadow:0 5px 34px rgba(48,39,31,.16);
+}
+.site-frame[dir="ltr"] .v2-cinematic-hero .cinematic-headline { font-family:var(--font-manrope),Arial,sans-serif !important; }
+.site-frame[dir="rtl"] .v2-cinematic-hero .cinematic-headline {
+  font-family:var(--font-ibm-plex-sans-arabic),Arial,sans-serif !important;
+  font-size:clamp(54px,6.2vw,118px) !important; letter-spacing:0 !important; line-height:1.35 !important;
+}
+.cinematic-headline > span { display:block; }
+.cinematic-headline .cinematic-headline-gold { color:var(--cinematic-gold); }
+.v2-cinematic-hero .hero-intro, .site-frame[dir="rtl"] .v2-cinematic-hero .hero-intro {
+  max-width:950px !important; width:100%; margin:24px auto 36px !important;
+  font-size:clamp(16px,1.35vw,24px) !important; font-weight:500; color:var(--limestone) !important;
+  line-height:1.7 !important; text-wrap:balance;
+}
+.v2-cinematic-hero .cinematic-actions {
+  display:flex; justify-content:center !important; align-items:center !important; gap:16px 18px !important; flex-wrap:wrap;
+}
+.v2-cinematic-hero .cinematic-actions .button {
+  min-height:65px !important; padding:0 30px !important; border-radius:8px !important;
+  min-width:170px; display:inline-flex; justify-content:center; align-items:center; gap:18px; font-size:15px; font-weight:700;
+}
+.v2-cinematic-hero .cinematic-primary { background:var(--cinematic-gold) !important; border:1px solid var(--cinematic-gold) !important; color:var(--deep-brown) !important; }
+.v2-cinematic-hero .cinematic-primary:hover { background:var(--desert-sand) !important; }
+.v2-cinematic-hero .cinematic-outline { background:rgba(48,39,31,.16) !important; border:1px solid rgba(248,243,235,.65) !important; color:var(--limestone) !important; }
+.v2-cinematic-hero .cinematic-outline:hover { background:rgba(248,243,235,.12) !important; }
+.cinematic-secondary-actions { display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:17px; }
+.v2-cinematic-hero .cinematic-secondary-actions .text-link { color: var(--limestone) !important; font-size:15px; text-decoration:underline; text-decoration-color:rgba(248,243,235,.7); text-underline-offset:5px; }
+.cinematic-hero-footer {
+  direction:ltr; position:absolute; inset-inline:5vw; bottom:24px;
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:end; gap:15px; z-index:3;
+}
+.cinematic-hero-note { font-size:11px; line-height:1.5; color:var(--limestone); max-width:380px; }
+.site-frame[dir="rtl"] .cinematic-hero-note { direction:rtl; text-align:left; margin-left:150px; }
+.cinematic-location { font-size:12px; font-weight:600; color:var(--limestone); text-align:right; }
+.cinematic-scroll { width:48px; height:48px; display:grid; place-items:center; color:var(--limestone); font-size:30px; border:1px solid transparent; border-radius:50%; line-height:1; }
+.cinematic-scroll:hover { border-color:rgba(248,243,235,.4); }
+.v2-editorial-ribbon { background:var(--cinematic-night) !important; color:var(--desert-sand) !important; padding-block:24px; border-color:#A67B4C3D; }
+
+/* Longer explanations are integrated in a deliberately new editorial service gallery. */
+#services.services-section { background:var(--limestone) !important; }
+#services .section-heading { align-items:flex-end; }
+#services .cinematic-service-gallery { grid-template-columns:minmax(0,1fr) !important; grid-template-rows:auto !important; gap:26px !important; }
+#services .cinematic-service-entry {
+  grid-column:auto !important; grid-row:auto !important;
+  display:grid !important; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  align-items:stretch; border:0 !important; border-radius:13px !important;
+  min-height:0 !important; background:var(--limestone) !important; box-shadow:0 10px 34px #30271F0B;
+}
+#services .cinematic-service-entry .service-card-image { position:relative; height:100% !important; min-height:330px !important; aspect-ratio:16/10 !important; border-radius:0 !important; }
+#services .cinematic-service-entry .service-card-content {
+  justify-content:center !important; gap:13px !important; padding:clamp(29px,4.1vw,65px) !important;
+  color:var(--ink) !important; background:var(--limestone) !important;
+}
+#services .cinematic-service-entry:nth-child(even) .service-card-image { grid-column:2; grid-row:1; }
+#services .cinematic-service-entry:nth-child(even) .service-card-content { grid-column:1; grid-row:1; }
+#services .cinematic-service-entry h3 { font-size:clamp(25px,3.35vw,49px) !important; max-width:100%; line-height:1.22 !important; letter-spacing:-.03em; text-wrap:balance; }
+.site-frame[dir="rtl"] #services .cinematic-service-entry h3 { letter-spacing:0; line-height:1.45 !important; }
+#services .cinematic-service-entry .desert-service-description { font-size:clamp(15px,1.18vw,18px); line-height:1.85; margin:0 0 12px; }
+#services .cinematic-service-entry .service-card-link { display:inline-flex; padding-block:8px; border-bottom:1px solid var(--bronze); margin-top:0 !important; font-size:14px; font-weight:700; }
+#services .image-disclaimer { text-align:center; justify-content:center; }
+#services .cinematic-service-entry:hover { box-shadow:0 16px 44px #30271F1F; }
+#services .cinematic-service-entry .cover-image { filter:none; }
+.about-section, .reasons-section { background:var(--limestone)!important; }
+.process-section, .rukn-materials-projects, .rukn-service-applications, .site-footer, .contact-cta-banner, .service-cta { background:var(--cinematic-night) !important; }
+.rukn-materials-cta, .chat-launcher, .chat-header { background:var(--cinematic-night)!important; color:var(--limestone)!important; }
+.site-footer { border-top-color:var(--desert-sand); }
+.service-page .service-hero {
+  min-height:max(650px,83svh) !important; align-items:center!important; justify-content:center;
+  text-align:center; background:var(--cinematic-night)!important;
+}
+.service-page .service-hero-shade {
+  background:linear-gradient(180deg,rgba(48,39,31,.27),rgba(48,39,31,.62) 47%,rgba(48,39,31,.82)) !important;
+}
+.service-page .service-hero-content {
+  width:min(1200px,calc(100% - 72px)) !important;
+  padding-block:178px 83px !important; text-align:center;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+.service-page .service-hero-content .breadcrumbs { justify-content:center; flex-wrap:wrap; margin-bottom:22px; }
+.site-frame[dir="ltr"] .service-page h1 { font-family:var(--font-manrope),Arial,sans-serif!important; font-weight:600!important; letter-spacing:-.05em; }
+.service-page .service-hero h1 { max-width:1100px!important; margin:0 auto; text-wrap:balance; }
+.service-page .service-hero-content > p:not(.eyebrow) { max-width:880px!important; font-size:clamp(16px,1.25vw,20px); line-height:1.8; color:var(--limestone); }
+.service-page .service-hero .button-light { color:var(--deep-brown)!important; background:var(--cinematic-gold)!important; border-radius:8px!important; padding-inline:32px; }
+.service-page .service-hero .reference-tag { display:none; } /* full-width concept notice remains visible */
+.service-page .service-hero-disclaimer { text-align:start; }
+.desert-careers-hero { padding-top:clamp(170px,16vw,240px)!important; padding-bottom:90px!important; text-align:center; }
+.desert-careers-hero > .page-width > p { margin-inline:auto; }
+.desert-careers-hero { background:linear-gradient(180deg,rgba(48,39,31,.36),rgba(48,39,31,.73)),url('/images/hero/desert-luxury.webp') center / cover!important; }
+.site-frame[dir="ltr"] .careers-page h1 { font-family:var(--font-manrope),Arial,sans-serif!important; font-weight:600!important; }
+@media(max-width:1180px) and (min-width:981px) {
+  .site-header .brand-name { display:none!important; }
+  .site-header .header-inner { padding-inline:16px!important; gap:12px!important; }
+  .site-header .header-actions .button-light { padding-inline:15px!important; }
+  .site-header .desktop-nav { gap:12px!important; }
+}
+@media(max-width:980px) {
+  html { scroll-padding-top:104px; }
+  .site-header, .site-header.site-header-scrolled { top:12px!important; inset-inline:18px!important; border-radius:16px!important; }
+  .site-header .header-inner, .site-header-scrolled .header-inner { min-height:76px!important; max-height:76px!important; height:76px!important; padding:5px 15px!important; }
+  .site-header .brand-logo-frame { width:62px!important; height:62px!important; flex:0 0 62px!important; }
+  .site-header .brand-name { display:none!important; }
+  .hero.v2-cinematic-hero { min-height:max(700px,100svh)!important; }
+  .v2-cinematic-hero .hero-content, .site-frame[dir="rtl"] .v2-cinematic-hero .hero-content { width:calc(100% - 48px)!important; padding:130px 0 110px!important; }
+  .site-frame[dir="ltr"] .v2-cinematic-hero .cinematic-headline { font-size:clamp(42px,7.3vw,75px)!important; }
+  .site-frame[dir="rtl"] .v2-cinematic-hero .cinematic-headline { font-size:clamp(43px,8vw,79px)!important; }
+  .cinematic-hero-footer { bottom:20px; inset-inline:28px; }
+  .site-frame[dir="rtl"] .cinematic-hero-note { margin-left:0; }
+  .service-page .service-hero-content { padding-block:135px 86px!important; }
+}
+@media(max-width:760px) {
+  #services .cinematic-service-entry { display:flex!important; flex-direction:column!important; }
+  #services .cinematic-service-entry .service-card-image { width:100%; min-height:0!important; height:auto!important; aspect-ratio:16/10!important; }
+  #services .cinematic-service-entry .service-card-content { padding:26px!important; }
+  #services .cinematic-service-entry .desert-service-description { font-size:15px; }
+}
+@media(max-width:600px) {
+  .site-header, .site-header.site-header-scrolled { inset-inline:12px!important; top:10px!important; }
+  .hero.v2-cinematic-hero { min-height:max(790px,100svh)!important; }
+  .v2-cinematic-hero .hero-content, .site-frame[dir="rtl"] .v2-cinematic-hero .hero-content { width:calc(100% - 36px)!important; padding:120px 0 142px!important; }
+  .v2-cinematic-hero .hero-content .eyebrow { font-size:13px; margin-bottom:20px!important; }
+  .site-frame[dir="ltr"] .v2-cinematic-hero .cinematic-headline { font-size:clamp(38px,9.4vw,55px)!important; letter-spacing:-.04em!important; }
+  .site-frame[dir="rtl"] .v2-cinematic-hero .cinematic-headline { font-size:clamp(34px,9.5vw,52px)!important; line-height:1.48!important; }
+  .v2-cinematic-hero .hero-intro, .site-frame[dir="rtl"] .v2-cinematic-hero .hero-intro { margin:23px auto 25px!important; font-size:15px!important; line-height:1.8!important; }
+  .v2-cinematic-hero .cinematic-actions { width:100%; gap:12px!important; }
+  .v2-cinematic-hero .cinematic-actions .button { min-height:54px!important; padding-inline:17px!important; min-width:0!important; font-size:13px!important; }
+  .cinematic-secondary-actions { flex-basis:100%; gap:13px; margin-top:6px; }
+  .v2-cinematic-hero .cinematic-secondary-actions .text-link { font-size:13px!important; min-height:36px; }
+  .cinematic-hero-footer { bottom:24px; inset-inline:18px; display:flex; flex-direction:column; align-items:center; gap:7px; }
+  .cinematic-hero-note, .site-frame[dir="rtl"] .cinematic-hero-note { text-align:center; font-size:9px; max-width:100%; order:2; }
+  .cinematic-location { display:none; }
+  .cinematic-scroll { height:40px; width:40px; order:1; }
+  .service-page .service-hero { min-height:max(650px,83svh)!important; }
+  .service-page .service-hero-content { width:calc(100% - 34px)!important; padding-block:125px 86px!important; }
+  .service-page .service-hero h1, .site-frame[dir="rtl"] .service-page .service-hero h1 { font-size:clamp(36px,9.2vw,54px)!important; }
+  .desert-careers-hero { padding-top:145px!important; padding-bottom:60px!important; }
+}
+/* Draw link arrows without depending on a font's Unicode symbol coverage. */
+:is(.cinematic-primary,.cinematic-secondary-actions button,.service-hero .button-light,.cinematic-service-entry .service-card-link) > span[aria-hidden="true"] {
+  position:relative; display:inline-block; flex:0 0 13px; width:13px; height:13px;
+  font-size:0!important; line-height:0!important; text-decoration:none!important;
+}
+:is(.cinematic-primary,.cinematic-secondary-actions button,.service-hero .button-light,.cinematic-service-entry .service-card-link) > span[aria-hidden="true"]::before {
+  content:""; width:8px; height:8px; position:absolute; top:1px; right:1px;
+  border-top:2px solid currentColor; border-right:2px solid currentColor;
+}
+:is(.cinematic-primary,.cinematic-secondary-actions button,.service-hero .button-light,.cinematic-service-entry .service-card-link) > span[aria-hidden="true"]::after {
+  content:""; width:12px; height:2px; position:absolute; top:6px; left:0;
+  transform:rotate(-45deg); background:currentColor;
+}
+@media(min-width:601px) {
+  .site-frame[dir="ltr"] .cinematic-location { margin-right:145px; }
+}
+@media(max-width:600px) {
+  .cinematic-hero-note, .site-frame[dir="rtl"] .cinematic-hero-note { order:1; }
+  .cinematic-scroll { order:2; }
+}
+
+/* =============================================================
+   FINAL APPROVED DESERT LUXURY PALETTE
+   Limestone #F8F3EB · Desert sand #D6C2AA
+   Bronze #A67B4C · Deep brown #30271F
+   Keep the centered cinematic layout and the supplied brown logo.
+   ============================================================= */
+:root {
+  color-scheme: light;
+  --paper: var(--limestone);
+  --ink: var(--deep-brown);
+  --muted: var(--deep-brown);
+  --navy: var(--deep-brown);
+  --navy-deep: var(--deep-brown);
+  --gold: var(--bronze);
+  --teal: var(--bronze);
+  --sand: var(--desert-sand);
+  --line: var(--desert-sand);
+  --white: var(--limestone);
+  --desert-cream: var(--limestone);
+  --desert-stone: var(--desert-sand);
+  --desert-bronze: var(--bronze);
+  --cinematic-night: var(--deep-brown);
+  --cinematic-glass: rgba(248,243,235,.97);
+  --cinematic-gold: var(--desert-sand);
+  --cinematic-cream: var(--limestone);
+}
+html, body, .site-frame { background:var(--limestone)!important; color:var(--deep-brown); }
+::selection { background:var(--desert-sand);color:var(--deep-brown); }
+:where(button,input,textarea,select) { accent-color:var(--bronze); }
+
+/* Preserve the floating shape, position, spacing and responsive navigation.
+   Limestone is intentionally light so the exact brown logo is legible. */
+.site-header, .site-header.site-header-scrolled {
+  background:var(--cinematic-glass)!important;
+  border:1px solid var(--bronze)!important;
+  box-shadow:0 12px 38px rgba(48,39,31,.16)!important;
+  color:var(--deep-brown)!important;
+}
+.site-header.site-header-scrolled { background:var(--limestone)!important; }
+.site-header .brand-name, .site-header-scrolled .brand-name,
+.site-header .nav-link, .site-header-scrolled .nav-link,
+.site-header .language-link, .site-header-scrolled .language-link,
+.site-header .services-dropdown[open] > summary,
+.site-header .nav-link.active, .site-header .nav-link:hover, .site-header .language-link:hover {
+  color:var(--deep-brown)!important;
+}
+.site-header .nav-link::after { background:var(--bronze)!important; }
+.site-header .nav-link.active::after { height:2px; }
+.site-header .header-actions .button-light {
+  color:var(--deep-brown)!important;
+  background:var(--desert-sand)!important;
+  border:1px solid var(--bronze)!important;
+}
+.site-header .header-actions .button-light:hover {
+  color:var(--limestone)!important;
+  background:var(--deep-brown)!important;
+  border-color:var(--deep-brown)!important;
+}
+.site-header .services-dropdown-menu {
+  background:var(--limestone)!important;
+  border-color:var(--bronze)!important;
+  box-shadow:0 12px 30px rgba(48,39,31,.14);
+}
+.site-header .services-dropdown-menu a { color:var(--deep-brown)!important; }
+.site-header .services-dropdown-menu a:hover, .site-header .services-dropdown-menu a.active {
+  color:var(--deep-brown)!important;background:var(--desert-sand)!important;
+}
+.site-frame .site-header .rukn-mobile-menu .rukn-menu-button {
+  color:var(--deep-brown)!important;background:var(--desert-sand)!important;
+  border:1px solid var(--bronze)!important;
+}
+.site-frame .site-header .rukn-mobile-menu .rukn-hamburger span { background:var(--deep-brown)!important; }
+.rukn-drawer .rukn-drawer-eyebrow, .rukn-drawer .rukn-drawer-section,
+.rukn-drawer .rukn-service-number, .rukn-drawer .rukn-service-arrow,
+.rukn-drawer .rukn-drawer-footer-note { color:var(--deep-brown)!important; }
+
+/* Same centered hero geometry: warm deep-brown photographic overlays and
+   the approved light swatches for text over imagery. No navy/black tint. */
+.hero.v2-cinematic-hero, .service-page .service-hero { background:var(--deep-brown)!important; }
+.v2-cinematic-hero .hero-shade, .site-frame[dir="rtl"] .v2-cinematic-hero .hero-shade {
+  background:linear-gradient(180deg,rgba(48,39,31,.34),rgba(48,39,31,.25) 19%,rgba(48,39,31,.49) 58%,rgba(48,39,31,.78)),
+    radial-gradient(ellipse at 50% 53%,rgba(48,39,31,.53),rgba(48,39,31,.13) 78%)!important;
+}
+.v2-cinematic-hero .hero-content .eyebrow { color:var(--desert-sand)!important; }
+.site-frame[dir="ltr"] .v2-cinematic-hero .cinematic-headline,
+.site-frame[dir="rtl"] .v2-cinematic-hero .cinematic-headline { color:var(--limestone)!important; }
+.cinematic-headline .cinematic-headline-gold { color:var(--desert-sand)!important; }
+.v2-cinematic-hero .hero-intro, .site-frame[dir="rtl"] .v2-cinematic-hero .hero-intro,
+.v2-cinematic-hero .cinematic-secondary-actions .text-link,
+.cinematic-hero-note,.cinematic-location,.cinematic-scroll { color:var(--limestone)!important; }
+.v2-cinematic-hero .hero-actions .cinematic-primary,
+.service-page .service-hero .button-light {
+  color:var(--deep-brown)!important;
+  background:var(--desert-sand)!important;
+  border:1px solid var(--bronze)!important;
+}
+.v2-cinematic-hero .hero-actions .cinematic-primary:hover,
+.service-page .service-hero .button-light:hover { background:var(--limestone)!important; }
+.v2-cinematic-hero .cinematic-outline { color:var(--limestone)!important; border-color:var(--desert-sand)!important; background:rgba(48,39,31,.16)!important; }
+.v2-cinematic-hero .cinematic-outline:hover { background:rgba(214,194,170,.16)!important; }
+.cinematic-secondary-actions .text-link { text-decoration-color:var(--desert-sand)!important; }
+.service-page .service-hero-shade { background:linear-gradient(180deg,rgba(48,39,31,.25),rgba(48,39,31,.58) 47%,rgba(48,39,31,.83))!important; }
+.service-page .service-hero .eyebrow { color:var(--desert-sand)!important; }
+.service-page .service-hero h1, .service-page .service-hero-content > p:not(.eyebrow),
+.service-page .service-hero .breadcrumbs,.service-page .service-hero-disclaimer { color:var(--limestone)!important; }
+.desert-careers-hero { background:linear-gradient(180deg,rgba(48,39,31,.36),rgba(48,39,31,.77)),url('/images/hero/desert-luxury.webp') center / cover!important; color:var(--limestone)!important; }
+.desert-careers-hero .eyebrow { color:var(--desert-sand)!important; }
+
+/* Limestone and sand surfaces; every ordinary heading, link and body copy is deep brown.
+   Bronze is reserved for borders, rules and decoration, not low-contrast body text. */
+.about-section,.reasons-section,.contact-section,.capabilities-section,.rukn-service-story,
+.rukn-service-delivery,.related-services-section { background:var(--limestone)!important; color:var(--deep-brown)!important; }
+#services.services-section,.rukn-materials-catalogues,.rukn-service-technical,.desert-careers-body,.map-panel { background:var(--desert-sand)!important; color:var(--deep-brown)!important; }
+#services .cinematic-service-entry,#services .cinematic-service-entry .service-card-content,
+.rukn-delivery-item,.desert-careers-form,.map-frame { background:var(--limestone)!important; color:var(--deep-brown)!important; }
+#services .cinematic-service-entry .service-card-content h3,
+#services .cinematic-service-entry .desert-service-description,
+#services .cinematic-service-entry .service-card-link,
+.section-heading:not(.section-heading-light) h2,.section-heading:not(.section-heading-light) .section-intro,
+.about-copy h2,.about-copy .body-copy,.reasons-heading h2,.reason-item h3,.reason-item p,.reason-number,
+.capabilities-heading h2,.capabilities-heading p,.capability-step h3,.capability-step > span,
+.contact-details h2,.contact-address,.postal-code,.contact-method span,.contact-method strong,.manager-line,.manager-line strong,
+.map-heading p,.map-heading a,.map-note,
+.rukn-materials-catalogues h2,.rukn-materials-catalogues p,.rukn-service-story h2,.rukn-service-story p,
+.rukn-service-delivery h2,.rukn-delivery-item h3,.rukn-delivery-item > span,
+.rukn-technical-copy h2,.rukn-technical-copy p,.rukn-technical-list,.related-services-list a,.image-disclaimer,
+.eyebrow:not(.eyebrow-light) { color:var(--deep-brown)!important; }
+#services .cinematic-service-entry .service-card-link { border-bottom:2px solid var(--bronze); }
+.rukn-service-story-aside,.rukn-technical-list li::marker { border-color:var(--bronze)!important; }
+.rukn-technical-list li::marker { color:var(--deep-brown)!important; }
+.rukn-delivery-grid { border-color:var(--desert-sand)!important; background:var(--desert-sand)!important; }
+.rukn-materials-cta,.button-dark {
+  background:var(--deep-brown)!important;color:var(--limestone)!important;
+  border-color:var(--deep-brown)!important;
+}
+.rukn-materials-cta:hover,.button-dark:hover { background:var(--desert-sand)!important;color:var(--deep-brown)!important;border-color:var(--bronze)!important; }
+.desert-careers-form input,.desert-careers-form textarea { background:var(--limestone)!important;color:var(--deep-brown)!important;border-color:var(--bronze)!important; }
+.desert-careers-form input::placeholder,.desert-careers-form textarea::placeholder { color:var(--deep-brown); }
+.desert-careers-form input[type=file]::file-selector-button { background:var(--desert-sand);color:var(--deep-brown);border:1px solid var(--bronze);border-radius:5px;margin-inline-end:12px;padding:7px 10px; }
+
+/* Deep-brown bands provide contrast to the pale material surfaces. */
+.process-section,.rukn-materials-projects,.rukn-service-applications,.contact-cta-banner,.service-cta,.v2-editorial-ribbon {
+  background:var(--deep-brown)!important;color:var(--limestone)!important;
+}
+:is(.process-section,.rukn-materials-projects,.rukn-service-applications,.contact-cta-banner,.service-cta) :is(h2,h3,p,a:not(.button),strong,li) { color:var(--limestone)!important; }
+:is(.process-section,.rukn-materials-projects,.rukn-service-applications,.contact-cta-banner,.service-cta) .eyebrow-light,
+.process-number,.rukn-materials-milestones span,.rukn-applications-list li > span,
+.experience-plus,.rukn-materials-outline-link span { color:var(--desert-sand)!important; }
+.v2-editorial-ribbon { color:var(--desert-sand)!important; }
+:is(.contact-cta-banner,.service-cta) .button-light { background:var(--desert-sand)!important;color:var(--deep-brown)!important;border-color:var(--bronze)!important; }
+.experience-card { color:var(--limestone)!important; }
+.experience-card p,.experience-card small,.experience-mark { color:var(--limestone)!important; }
+.reference-tag { background:rgba(48,39,31,.84)!important;color:var(--limestone)!important; }
+
+/* Brown logo needs a light footer, so the identity stays consistent. */
+.site-footer { background:var(--desert-sand)!important; border-top:2px solid var(--bronze)!important; color:var(--deep-brown)!important; }
+.site-footer :is(h2,p,a,span,.footer-brand,.footer-bottom) { color:var(--deep-brown)!important; }
+.site-footer .footer-column a:hover { text-decoration:underline;text-decoration-color:var(--bronze);text-underline-offset:4px; }
+.site-footer .footer-bottom { border-top:1px solid var(--bronze)!important; }
+.site-footer .footer-logo-frame { background:transparent!important; }
+
+/* Chat interface follows the same palette; keep controls and messages readable. */
+.chat-launcher,.chat-header,.chat-send-button:not(:disabled) { background:var(--deep-brown)!important;color:var(--limestone)!important;border-color:var(--bronze)!important; }
+.chat-launcher:hover,.chat-send-button:not(:disabled):hover { background:var(--desert-sand)!important;color:var(--deep-brown)!important; }
+.chat-header-copy h2,.chat-header-copy p,.chat-icon-button { color:var(--limestone)!important; }
+.chat-status-dot,.chat-typing span { background:var(--bronze)!important; }
+.chat-panel,.chat-composer,.chat-transcript { background:var(--limestone)!important;color:var(--deep-brown)!important; }
+.chat-bubble,.chat-typing,.chat-composer textarea { background:var(--limestone)!important;color:var(--deep-brown)!important;border-color:var(--desert-sand)!important; }
+.chat-message-user .chat-bubble { background:var(--desert-sand)!important;color:var(--deep-brown)!important;border-color:var(--bronze)!important; }
+.chat-send-button:disabled { background:var(--desert-sand)!important;color:var(--deep-brown)!important;opacity:.65; }
+.chat-error,.chat-unavailable-mark { background:var(--desert-sand)!important;color:var(--deep-brown)!important;border-color:var(--bronze)!important; }
+.chat-error button,.chat-message-author,.chat-privacy,.chat-unavailable h3,.chat-unavailable > p,.chat-contact-actions a,.chat-contact-actions a span,.chat-composer textarea::placeholder { color:var(--deep-brown)!important; }

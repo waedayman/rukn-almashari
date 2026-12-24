@@ -63,7 +63,7 @@ export const labels = {
     footerTagline: "حلول متكاملة للمياه والعافية والمساحات الخارجية.",
     copyright: "جميع الحقوق محفوظة.",
     backHome: "العودة إلى الرئيسية",
-    imageNote: "مواد بصرية توضيحية وليست لمشاريع منفذة من الشركة.",
+    imageNote: "صور تصورية توضيحية وليست لمشاريع منفذة من الشركة.",
     projectsEyebrow: "الأعمال السابقة",
     projectsTitle: "أمثلة الأعمال قريباً",
     projectsMessage:
@@ -110,7 +110,7 @@ export const labels = {
     copyright: "All rights reserved.",
     backHome: "Back to home",
     imageNote:
-      "Illustrative stock imagery; none of these depict completed Rukn projects.",
+      "Illustrative concept imagery; none of these depict completed Rukn projects.",
     projectsEyebrow: "Previous work",
     projectsTitle: "Project examples coming soon",
     projectsMessage:
@@ -150,13 +150,13 @@ export const homeContent = {
     intro:
       "حلول متكاملة للتصميم والتنفيذ والتوريد والتركيب والصيانة، ترتقي بجودة المساحات المائية والخارجية.",
     aboutEyebrow: "من نحن",
-    aboutTitle: "خبرة السوق، برؤية متجددة",
+    aboutTitle: "خبرة راسخة. ورؤية متجددة.",
     aboutBody:
       "تمتد خبرة الشركة المتراكمة في السوق السعودي لنحو 30 عاماً. أما الكيان القانوني الحالي، فقد تأسس قبل نحو عامين كشركة استثمار أجنبي؛ وهو تمييز مهم بين الخبرة المتراكمة وتاريخ تأسيس الشركة.",
     aboutSecond:
       "نعمل في تصميم وإنشاء وتوريد وتركيب وصيانة وتشغيل المسابح والساونا وغرف البخار والجاكوزي والسبا والنوافير والحدائق والمساحات الخارجية في الرياض، إلى جانب الترميم والتجديد والمعدات وقطع الغيار.",
     servicesEyebrow: "مجالات العمل",
-    servicesTitle: "حلول متكاملة لمساحاتك",
+    servicesTitle: "مساحات ترتقي بأسلوب الحياة",
     servicesIntro:
       "سبعة مجالات مترابطة تغطي التصميم والتخطيط والتنفيذ والتوريد والتركيب والصيانة والتجديد، مع وضوح في نطاق العمل.",
     processEyebrow: "منهجية العمل",
@@ -223,13 +223,13 @@ export const homeContent = {
     intro:
       "Integrated design, construction, supply, installation and maintenance for exceptional water and outdoor spaces.",
     aboutEyebrow: "About us",
-    aboutTitle: "Market experience, a renewed perspective",
+    aboutTitle: "Rooted in experience. Shaped by purpose.",
     aboutBody:
       "The company’s accumulated experience in the Saudi market spans approximately 30 years. The current legal entity was established around two years ago as a foreign-investment company—a distinction between accumulated experience and the company’s founding date.",
     aboutSecond:
       "Based in Riyadh, our work spans pools, saunas and steam rooms, jacuzzis and spas, fountains, gardens and outdoor spaces, alongside renovation, equipment and spare parts.",
     servicesEyebrow: "What we do",
-    servicesTitle: "Considered solutions for your space",
+    servicesTitle: "Spaces made for living",
     servicesIntro:
       "Seven connected disciplines spanning design, planning, implementation, supply, installation, maintenance and renovation, with a clearly discussed scope.",
     processEyebrow: "How we work",
@@ -315,13 +315,13 @@ export const serviceContent: Record<
       title: "المسابح",
       eyebrow: "تصميم وتنفيذ المسابح",
       description:
-        "تصميم المسابح وإنشاؤها وعزلها وتشطيبها وتجهيزها بأنظمة الترشيح والتدوير والمعالجة، مع خدمات الصيانة والتجديد.",
+        "نحوّل المساحات المائية إلى جزء أصيل من المكان؛ من تصميم المسبح وإنشائه إلى اختيار التشطيبات وتجهيز أنظمة المياه والعناية به.",
       alt: "صورة مرجعية لمسبح خارجي بجوار فيلا حجرية مضاءة عند الغروب",
       introduction:
-        "من المسابح الخاصة إلى المساحات المائية المتكاملة، نناقش احتياج المشروع ونطاقه لتقديم حل مناسب للموقع والاستخدام.",
-      overviewTitle: "حل متكامل للمسبح",
+        "المسبح الذي ينسجم مع تفاصيل المكان يبدأ بتصميم مدروس. نقدّم حلولاً للمسابح تشمل التخطيط والإنشاء والعزل والتشطيب، مع تجهيز أنظمة تدوير المياه والترشيح والمعالجة بما يناسب احتياجات المشروع.",
+      overviewTitle: "تصميم يتجاوز الشكل",
       overview:
-        "تشمل الخدمات تخطيط وتصميم المسبح، وأعمال الإنشاء والعزل المائي والتشطيب، وتوريد وتركيب أنظمة الترشيح وتدوير المياه والمضخات ومعالجة المياه، إضافة إلى الصيانة والتشغيل والتجديد.",
+        "نبدأ بفهم المساحة والغرض من الاستخدام، ثم ننسّق شكل الحوض وأبعاده وتشطيباته مع العزل المائي والمعدات اللازمة. يجمع هذا النهج بين المظهر المعماري ومتطلبات التشغيل والصيانة منذ مرحلة التخطيط.",
       workTitle: "الخدمات ضمن هذا المجال",
       work: [
         "التصميم والتخطيط الهندسي للمسابح",
@@ -332,19 +332,19 @@ export const serviceContent: Record<
       ],
       equipmentTitle: "التجهيزات والعناية",
       equipment:
-        "نناقش احتياجات المعدات والإكسسوارات وقطع الغيار ضمن نطاق كل مشروع، مع توضيح متطلبات الصيانة والتشغيل.",
+        "تُختار المضخات والمرشحات ومكونات معالجة المياه والإضاءة والملحقات وفق أبعاد المسبح واحتياجاته الفنية، وتُراجع احتياجات الصيانة وتوفر قطع الغيار مع الفريق.",
     },
     sauna: {
       title: "الساونا وحمامات البخار",
       eyebrow: "تصميم وتجهيز مساحات العافية",
       description:
-        "تصميم وتجهيز غرف الساونا وحمامات البخار، مع توريد وتركيب معدات التسخين والبخار وأنظمة التحكم والصيانة.",
+        "مساحات استرخاء تجمع دفء الساونا وهدوء البخار. نخطط الغرف ونجهزها بالمواد وأنظمة التسخين والتحكم الملائمة لطبيعة الاستخدام.",
       alt: "صورة مرجعية لساونا خشبية بمقاعد ومدفأة أحجار",
       introduction:
-        "حلول الساونا وغرف البخار تبدأ بفهم المساحة وطريقة الاستخدام، ثم مناقشة التصميم ومعدات التسخين أو البخار وأنظمة التحكم المناسبة.",
-      overviewTitle: "من التخطيط إلى العناية",
+        "نصمّم ونجهّز غرف الساونا وحمامات البخار كمساحات عافية متكاملة، مع مراعاة توزيع المقاعد والتشطيبات والعزل والتهوية والتجهيزات المناسبة للحرارة والرطوبة.",
+      overviewTitle: "أجواء هادئة بتفاصيل مدروسة",
       overview:
-        "تشمل الخدمات تصميم غرفة الساونا أو البخار، وتجهيز المساحة، وتوريد وتركيب معدات التسخين والبخار وأنظمة التحكم، إلى جانب الصيانة واستبدال المكونات وقطع الغيار.",
+        "تختلف متطلبات الساونا الجافة عن غرف البخار، لذا ندرس مساحة الغرفة وظروفها قبل تحديد أنظمة التسخين أو توليد البخار والتحكم. يشمل العمل تجهيز الغرفة وتركيب المكونات ومراجعة الوصول إليها لأغراض الصيانة.",
       workTitle: "الخدمات ضمن هذا المجال",
       work: [
         "تصميم غرف الساونا والبخار وتجهيز المساحات",
@@ -355,19 +355,19 @@ export const serviceContent: Record<
       ],
       equipmentTitle: "التجهيزات والعناية",
       equipment:
-        "يتم تحديد التجهيزات والإكسسوارات واحتياجات الصيانة بحسب المساحة ونطاق العمل المتفق عليه.",
+        "نناقش السخانات ومولدات البخار ووحدات التحكم والأبواب والمقاعد والمكونات البديلة، مع مراعاة مواصفات النظام ومتطلبات الغرفة والتوفر الفعلي.",
     },
     "jacuzzi-spa": {
       title: "الجاكوزي والسبا",
       eyebrow: "حلول الجاكوزي والسبا",
       description:
-        "تصميم وإنشاء وتوريد وتركيب وصيانة وتشغيل حلول الجاكوزي والسبا.",
-      alt: "صورة مرجعية لجاكوزي داخلي مع نفاثات علاج مائي وتفاصيل خشبية",
+        "نصمّم ونجهّز أحواض الجاكوزي ومناطق السبا بتوزيع مريح للمقاعد والنفاثات المائية، وأنظمة تدفئة وترشيح وتحكم ملائمة.",
+      alt: "صورة تصورية لجاكوزي حجري خارجي ونفاثات مائية",
       introduction:
-        "نساعد على تخطيط مساحات الجاكوزي والسبا بما يتناسب مع الموقع والاستخدام، من الفكرة الأولية حتى التجهيز.",
-      overviewTitle: "عناية بكل تفاصيل التجربة",
+        "نجمع بين التصميم المريح وحركة المياه والتجهيزات الفنية لتطوير مناطق الجاكوزي والسبا. يمتد نطاق خدماتنا من تخطيط المكان إلى التوريد والتركيب والتشغيل والصيانة وفق متطلبات الموقع.",
+      overviewTitle: "الراحة تبدأ من التفاصيل",
       overview:
-        "تشمل الخدمات تخطيط الجاكوزي والسبا، والتوريد والتركيب، ومعدات تدوير المياه والعلاج المائي وأنظمة التحكم، إضافة إلى الصيانة وقطع الغيار.",
+        "ندرس شكل الحوض وموقعه وكيفية استخدامه، ثم ننسّق توزيع المقاعد والنفاثات وأنظمة التدوير والتسخين والترشيح. كما نراعي سهولة الوصول إلى المكونات عند الحاجة إلى الصيانة أو الاستبدال.",
       workTitle: "الخدمات ضمن هذا المجال",
       work: [
         "تخطيط وتصميم مساحات الجاكوزي والسبا",
@@ -378,19 +378,19 @@ export const serviceContent: Record<
       ],
       equipmentTitle: "التجهيزات والعناية",
       equipment:
-        "تُناقش متطلبات المعدات وقطع الغيار وخدمات الصيانة وفق خصائص الموقع ونطاق المشروع.",
+        "يمكن مناقشة المضخات والنفاثات وأجهزة التسخين والتحكم وملحقات الأحواض، على أن تُحدد المواصفات والتوافق والتوفر وفق النظام المطلوب.",
     },
     "water-fountains": {
       title: "النوافير والشلالات",
       eyebrow: "عناصر مائية معمارية",
       description:
-        "تصميم وتنفيذ وتوريد وتركيب وصيانة وتشغيل النوافير والشلالات المائية.",
+        "نوافير وشلالات تضيف حركة الماء وصوته إلى العمارة والحدائق. نهتم بتكوين العنصر المائي وتشطيباته وإضاءته وأنظمة تشغيله.",
       alt: "صورة مرجعية لشلال جداري معاصر بجوار حوض مائي وحجر طبيعي",
       introduction:
-        "تضيف العناصر المائية حضوراً هادئاً للمكان. نناقش الفكرة والموقع وطريقة الاستخدام قبل تحديد الحل المناسب.",
-      overviewTitle: "عنصر مائي ينسجم مع المكان",
+        "نصمّم وننفّذ النوافير والشلالات والعناصر المائية لتنسجم مع المشهد المعماري، من أحواض الانعكاس الهادئة إلى شلالات الجدران ونوافير المداخل.",
+      overviewTitle: "الماء عنصر من عناصر العمارة",
       overview:
-        "تشمل الخدمات تصميم النوافير المعمارية والشلالات والعناصر المائية، وإنشاءها وتوريد وتركيب المضخات وأنظمة الترشيح والإضاءة، ثم تشغيلها وصيانتها.",
+        "تبدأ الفكرة بتحديد المشهد المرغوب وحركة المياه المناسبة للمكان، ثم ندرس تكوين الحوض والتشطيبات والمضخات والترشيح والإضاءة. يُحدّد نطاق الإنشاء والتوريد والتركيب والتشغيل وفق التصميم ومتطلبات الموقع.",
       workTitle: "الخدمات ضمن هذا المجال",
       work: [
         "تصميم النوافير والشلالات",
@@ -401,19 +401,19 @@ export const serviceContent: Record<
       ],
       equipmentTitle: "التجهيزات والعناية",
       equipment:
-        "يتم بحث المعدات والملحقات ومتطلبات الصيانة والتشغيل بما يتناسب مع العنصر المائي وموقعه.",
+        "نعرض خيارات المضخات والفوهات والتدوير والإضاءة وأنظمة التحكم بحسب طبيعة العنصر المائي، مع التنسيق بشأن الصيانة وملحقات النظام.",
     },
     landscaping: {
       title: "تنسيق الحدائق والأعمال الخارجية",
       eyebrow: "المساحات الخارجية والحدائق",
       description:
-        "حلول تنسيق المواقع تشمل التصميم والتنفيذ والتوريد والتركيب والصيانة والتشغيل.",
-      alt: "صورة مرجعية لحديقة فيلا عصرية تضم أشجار نخيل وعشباً وممراً حجرياً",
+        "ننسّق الحدائق والأفنية والممرات والجلسات الخارجية بدمج النباتات والمواد والإضاءة والري في تصميم يتلاءم مع الموقع.",
+      alt: "صورة تصورية لحديقة صحراوية تضم أشجار نخيل ونباتات وممرات حجرية",
       introduction:
-        "نخطط للمساحات الخارجية مع مراعاة طبيعة الموقع والاستخدام المطلوب، لربط العناصر المختلفة ضمن تصور متناسق.",
-      overviewTitle: "مساحات خارجية مدروسة",
+        "نقدّم حلولاً للمساحات الخارجية تجمع بين الزراعة والتنسيق المعماري للممرات والأسطح وأنظمة الري والإضاءة. يُبنى التصميم على طبيعة الموقع والبيئة وطريقة استخدام المساحة.",
+      overviewTitle: "مساحات خارجية تتناغم مع البيئة",
       overview:
-        "تشمل الأعمال تصميم الحدائق والمساحات الخارجية، والزراعة والري والممرات والأعمال الصلبة والإضاءة الخارجية، مع التوريد والتركيب والصيانة.",
+        "ندرس حركة الأشخاص والمناطق المفتوحة والجلسات والمسارات، ثم ننسّق العناصر النباتية والأعمال الصلبة وأنظمة الري والإضاءة. نراعي إمكانات العناية المستمرة عند مناقشة المواد والنباتات المناسبة.",
       workTitle: "الخدمات ضمن هذا المجال",
       work: [
         "تصميم وتخطيط المساحات الخارجية",
@@ -425,19 +425,19 @@ export const serviceContent: Record<
       ],
       equipmentTitle: "التجهيزات والعناية",
       equipment:
-        "يُحدد نطاق التجهيزات والصيانة بحسب احتياج المساحة وطبيعة العناصر التي يشملها المشروع.",
+        "يتم تحديد عناصر الري والإضاءة والملحقات الزراعية والأعمال الخارجية وفق طبيعة الموقع والتصميم، مع مناقشة توريدها وتركيبها وصيانتها.",
     },
     "maintenance-renovation": {
       title: "الصيانة والترميم والتجديد",
       eyebrow: "العناية المستمرة وتحديث المساحات",
       description:
-        "خدمات الفحص والصيانة الوقائية والتصحيحية والإصلاح والترميم وتحديث المعدات لمجالات الشركة.",
+        "نعيد الاهتمام بالمرافق القائمة عبر فحص حالتها ومعالجة الأعطال وتجديد الأسطح والمكونات وتحديث المعدات حسب الحاجة.",
       alt: "صورة مرجعية لفني يعمل على صيانة مضخة مياه",
       introduction:
-        "نناقش احتياج الصيانة أو التجديد وفق حالة الموقع والعناصر القائمة ونطاق العمل المطلوب، دون افتراض توافر قطع أو مواعيد مسبقة.",
-      overviewTitle: "صيانة وتجديد بحسب نطاق العمل",
+        "تستحق المسابح ومرافق العافية والعناصر المائية عناية تحافظ على مظهرها وأدائها. نقدّم خدمات الفحص والصيانة والإصلاح والترميم والتجديد بناءً على حالة الموقع ونطاق العمل المتفق عليه.",
+      overviewTitle: "عناية بالمرافق القائمة",
       overview:
-        "قد تشمل الأعمال فحصاً وصيانة وقائية أو تصحيحية وإصلاحات وترميماً وتحديثاً للمعدات في مجالات المسابح والساونا والجاكوزي والنوافير والمساحات الخارجية.",
+        "نراجع الحالة الحالية للمكونات والأسطح والتجهيزات، ونحدّد المجالات التي تحتاج إلى صيانة دورية أو إصلاح أو تحديث. يُناقش نطاق العمل قبل التنفيذ، سواء تعلّق بمعدات المياه أو التشطيبات أو أنظمة التشغيل.",
       workTitle: "الخدمات ضمن هذا المجال",
       work: [
         "الفحص ومراجعة حالة العناصر القائمة",
@@ -448,19 +448,19 @@ export const serviceContent: Record<
       ],
       equipmentTitle: "العناية بالمرافق",
       equipment:
-        "يتم تحديد نوع الصيانة أو الترميم والمكونات المطلوبة بعد مناقشة حالة الموقع، ولا يعني ذلك توافر قطعة معينة أو مواصفة أو موعد محدد.",
+        "تتحدد أعمال الخدمة وقطع الغيار بعد مراجعة العطل أو حالة النظام. لا تُعتمد مواصفات بديلة أو مواعيد توريد إلا بعد تأكيدها مع الفريق.",
     },
     "equipment-spare-parts": {
       title: "المعدات والإكسسوارات وقطع الغيار",
       eyebrow: "تجهيزات لمجالات المياه والعافية",
       description:
-        "معدات وإكسسوارات وقطع غيار مرتبطة بالمسابح والساونا والجاكوزي والنوافير والمساحات الخارجية وفق التوفر والنطاق.",
-      alt: "صورة مرجعية لمعدات تسخين مياه مرتبة داخل غرفة تقنية",
+        "نساعدك على اختيار معدات المياه والعافية والإكسسوارات وقطع الغيار بناءً على توافقها مع النظام ومتطلبات التركيب والتوفر.",
+      alt: "صورة تصورية لمعدات ترشيح المياه ومضخة وقطع غيار",
       introduction:
-        "نساعد في تحديد فئة التجهيزات أو المكونات المطلوبة ضمن مجال المشروع، ثم مناقشة التوافق والتوفر مع الفريق قبل اعتماد أي طلب.",
-      overviewTitle: "تجهيزات مرتبطة باحتياج المشروع",
+        "تبدأ كفاءة أي نظام من اختيار مكوناته. نقدّم خدمات التوريد للمضخات والمرشحات والتجهيزات المرتبطة بالمسابح والساونا والسبا والنوافير والمساحات الخارجية، وفق المواصفات المطلوبة والتوفر.",
+      overviewTitle: "كل نظام يحتاج إلى التجهيز المناسب",
       overview:
-        "يمكن تنظيم الاستفسارات بحسب الفئة، مثل المضخات والترشيح وأنظمة التحكم والإضاءة والتسخين والإكسسوارات وقطع الغيار المرتبطة بالخدمات.",
+        "نراجع نوع النظام والمكوّن المطلوب واستخدامه قبل مناقشة خيارات المعدات أو الملحقات أو قطع الغيار. يساعد تحديد المواصفات الفنية والتوافق على توجيه اختيار المنتجات الملائمة للمشروع.",
       workTitle: "فئات يمكن الاستفسار عنها",
       work: [
         "المضخات وأنظمة الترشيح والتدوير",
@@ -471,7 +471,7 @@ export const serviceContent: Record<
       ],
       equipmentTitle: "التوافق والتوفر",
       equipment:
-        "تُراجع المواصفات والتوافق والتوفر مع الفريق لكل حالة. لا نعرض علامات تجارية أو مخزوناً أو مواصفات محددة غير مؤكدة.",
+        "تُراجع تفاصيل العلامات التجارية والمقاسات والمواصفات والتوافق والتوفر عند الاستفسار. لا يُفترض وجود مخزون أو قطعة معينة قبل التأكيد.",
     },
   },
   en: {
@@ -479,13 +479,13 @@ export const serviceContent: Record<
       title: "Swimming pools",
       eyebrow: "Pool design and delivery",
       description:
-        "Pool design, construction, waterproofing, finishes, filtration, circulation, water treatment, maintenance and renovation in Riyadh.",
+        "Create a pool that feels like a natural extension of the architecture. From the first layout to the finish, we bring construction, water systems and ongoing care together.",
       alt: "Reference image of a clear outdoor pool beside a modern home",
       introduction:
-        "From private pools to integrated water spaces, we discuss the project brief and scope to shape a solution for the site and its intended use.",
-      overviewTitle: "A considered pool solution",
+        "A pool designed around the way a space is used. We bring together planning, construction, waterproofing and finishes with circulation, filtration and water-treatment equipment, tailored to the needs of the project.",
+      overviewTitle: "Designed beyond appearances",
       overview:
-        "Services include pool planning and design, construction, waterproofing and finishes, and the supply and installation of filtration, circulation, pumps and water-treatment equipment, alongside maintenance, operation and renovation.",
+        "We start with the setting and intended use, then coordinate the pool layout, dimensions and finishes with waterproofing and essential water systems. Considering the architecture and technical requirements together keeps maintenance and operation in view from the planning stage.",
       workTitle: "Services in this discipline",
       work: [
         "Pool design and engineering planning",
@@ -496,19 +496,19 @@ export const serviceContent: Record<
       ],
       equipmentTitle: "Equipment and care",
       equipment:
-        "Equipment, accessories and spare-parts requirements are discussed within each project scope, alongside maintenance and operational needs.",
+        "Pump, filter, treatment, lighting and accessory requirements are assessed against the pool dimensions and system design. Maintenance needs and spare-parts availability are discussed with our team.",
     },
     sauna: {
       title: "Sauna & steam rooms",
       eyebrow: "Design and fit-out for wellness spaces",
       description:
-        "Sauna and steam-room design, fit-out, heating and steam equipment, installation, controls and maintenance.",
+        "Create a quiet retreat with carefully planned sauna and steam-room interiors, suitable materials, heating systems and controls for the intended experience.",
       alt: "Reference image of a wooden sauna with tiered benches and a stone heater",
       introduction:
-        "Sauna and steam-room solutions start with understanding the space and intended use, then discussing a suitable design, heating or steam equipment and controls.",
-      overviewTitle: "From planning to ongoing care",
+        "We design and fit out sauna and steam rooms as complete wellness environments, considering seating, finishes, insulation, ventilation and the equipment needed for their different heat and moisture requirements.",
+      overviewTitle: "Comfort through considered details",
       overview:
-        "Services can include sauna or steam-room design, fit-out, supply and installation of heating and steam equipment and controls, plus maintenance and replacement components.",
+        "A dry sauna and a steam room require different technical approaches. We consider the room conditions and layout before discussing heaters or steam generators, controls, fit-out and access to the equipment for maintenance.",
       workTitle: "Services in this discipline",
       work: [
         "Sauna and steam-room design",
@@ -519,19 +519,19 @@ export const serviceContent: Record<
       ],
       equipmentTitle: "Equipment and care",
       equipment:
-        "Equipment, accessories and maintenance requirements are discussed in relation to the space and agreed scope of work.",
+        "Heaters, steam generators, controls, doors, benches and replacement components can be discussed against the room’s requirements, manufacturer specifications and confirmed availability.",
     },
     "jacuzzi-spa": {
       title: "Jacuzzi & spa",
       eyebrow: "Jacuzzi and spa solutions",
       description:
-        "Design, construction, supply, installation, maintenance and operation for jacuzzi and spa spaces.",
-      alt: "Reference image of an indoor jacuzzi with hydrotherapy jets and wood accents",
+        "Turn a spa or jacuzzi into a thoughtfully designed place to unwind, combining comfortable seating, water movement, heating, filtration and controls.",
+      alt: "Concept image of a stone courtyard jacuzzi with bubbling water",
       introduction:
-        "We help plan jacuzzi and spa spaces around the site and intended use, from early concepts through to fit-out.",
-      overviewTitle: "Considered details for wellbeing",
+        "We bring comfort and technical planning together for jacuzzi and spa environments, from the initial layout and equipment requirements through supply, installation, operation and ongoing maintenance as agreed.",
+      overviewTitle: "The details behind a relaxing experience",
       overview:
-        "Services can include jacuzzi and spa planning, supply and installation, circulation and hydrotherapy equipment, controls, maintenance and related spare parts.",
+        "We consider the shape and position of the bath, seating and intended use, then coordinate the jet layout with circulation, heating, filtration and controls. Access for servicing or replacing components is also part of the plan.",
       workTitle: "Services in this discipline",
       work: [
         "Jacuzzi and spa planning and design",
@@ -542,19 +542,19 @@ export const serviceContent: Record<
       ],
       equipmentTitle: "Equipment and care",
       equipment:
-        "Equipment, spare-parts and maintenance needs are discussed in line with site conditions and the project scope.",
+        "Jet, pump, heating, control and bath-fitting requirements can be discussed with our team. Final specifications, compatibility and availability depend on the intended system.",
     },
     "water-fountains": {
       title: "Fountains & water features",
       eyebrow: "Architectural water features",
       description:
-        "Design, construction, supply, installation, maintenance and operation of fountains and water features.",
+        "Bring movement, reflection and the sound of water into your architecture. We design and deliver fountains and waterfalls with carefully coordinated finishes, lighting and water systems.",
       alt: "Reference image of a contemporary wall waterfall beside a pool and stonework",
       introduction:
-        "Water features bring a quiet presence to a space. We discuss the concept, setting and intended use before defining a suitable approach.",
-      overviewTitle: "A water feature in its setting",
+        "From quiet reflection features to entrance fountains and architectural wall cascades, we design and implement water features shaped by the architecture, landscape and intended character of the space.",
+      overviewTitle: "Water as part of the architecture",
       overview:
-        "Services include architectural fountains, decorative waterfalls and other water features, with pumps, filtration, lighting, installation, operation and maintenance discussed within the project scope.",
+        "We consider the desired visual effect, water movement and surrounding surfaces before discussing basin construction, finishes, pumping, filtration and lighting. Installation and ongoing care are scoped around the approved design and conditions on site.",
       workTitle: "Services in this discipline",
       work: [
         "Fountain and water-feature design",
@@ -565,19 +565,19 @@ export const serviceContent: Record<
       ],
       equipmentTitle: "Equipment and care",
       equipment:
-        "Equipment, components and maintenance requirements are considered in relation to the water feature and its location.",
+        "Pump, nozzle, circulation, lighting and control requirements vary by feature. We discuss suitable equipment and accessories along with operating and maintenance needs.",
     },
     landscaping: {
       title: "Landscaping & outdoor works",
       eyebrow: "Gardens and outdoor spaces",
       description:
-        "Landscaping services include design, implementation, supply, installation, maintenance and operation.",
-      alt: "Reference image of a modern villa garden with palm trees, lawn and a stone path",
+        "Make outdoor space an extension of everyday living with coordinated gardens, planted areas, pathways, hardscaping, irrigation and lighting.",
+      alt: "Concept image of a modern desert garden with palms and stone paths",
       introduction:
-        "We plan outdoor spaces with the site and intended use in mind, bringing the different elements together in a coherent proposal.",
-      overviewTitle: "Thoughtful outdoor spaces",
+        "We plan outdoor environments where planting and architectural elements work together, taking the site, climate and intended use into account. Our services cover landscape design and implementation, irrigation, paths, outdoor lighting and maintenance within scope.",
+      overviewTitle: "Outdoor spaces shaped around the setting",
       overview:
-        "Work can include garden and outdoor-space design, planting, irrigation, walkways, hardscaping and outdoor lighting, with installation and maintenance discussed for each project.",
+        "We consider movement through the site, garden areas, seating and circulation before coordinating planting, hard surfaces, irrigation and outdoor lighting. Material and plant choices are discussed with long-term care in mind.",
       workTitle: "Services in this discipline",
       work: [
         "Outdoor-space and landscape design",
@@ -589,19 +589,19 @@ export const serviceContent: Record<
       ],
       equipmentTitle: "Equipment and care",
       equipment:
-        "The scope for equipment and maintenance is determined by the space and the elements included in the project.",
+        "Irrigation, lighting, planting accessories and landscape components are considered according to the site and approved design, together with installation and maintenance requirements.",
     },
     "maintenance-renovation": {
       title: "Maintenance & renovation",
       eyebrow: "Ongoing care and renewal",
       description:
-        "Inspection, preventive and corrective maintenance, repairs, renovation and equipment upgrades across relevant service areas.",
+        "Give existing pools, wellness facilities and water features renewed attention through condition reviews, servicing, repairs, refurbishment and equipment upgrades.",
       alt: "Reference image of a technician servicing water-pump equipment",
       introduction:
-        "Maintenance and renovation needs are discussed in light of the site, existing elements and requested scope, without assuming item availability or lead times.",
-      overviewTitle: "Maintenance and renewal by scope",
+        "We provide inspection, maintenance, repair and renovation services for existing facilities. We assess the condition of the site and agree a suitable scope to address wear, operational issues or improvements to the appearance and equipment.",
+      overviewTitle: "Care for what is already built",
       overview:
-        "Work may include inspection, preventive and corrective maintenance, repairs, renovation, restoration and equipment upgrades for pools, saunas, jacuzzis, fountains and outdoor spaces.",
+        "We review the condition of existing surfaces, fittings and equipment, then discuss which areas require scheduled care, corrective repair or refurbishment. The scope can cover water systems, finishes and operating components, based on the assessment.",
       workTitle: "Services in this discipline",
       work: [
         "Inspection of existing features",
@@ -612,19 +612,19 @@ export const serviceContent: Record<
       ],
       equipmentTitle: "Care for existing spaces",
       equipment:
-        "The type of maintenance, renovation and required components is determined after discussing the site. Specific stock, specifications or schedules are not assumed.",
+        "The service and replacement parts required depend on the condition or fault in the existing installation. Alternative specifications and supply schedules are confirmed before they are agreed.",
     },
     "equipment-spare-parts": {
       title: "Equipment, accessories & spare parts",
       eyebrow: "Equipment for water and wellness spaces",
       description:
-        "Equipment, accessories and spare parts related to pools, saunas, jacuzzis, fountains and outdoor spaces, subject to scope and confirmation.",
-      alt: "Reference image of organized water-heating equipment in a plant room",
+        "Find suitable water and wellness equipment, fittings and spare parts with guidance on the system, intended use, compatibility and confirmed availability.",
+      alt: "Concept image of pool filtration equipment and spare parts",
       introduction:
-        "We help identify the equipment or component category related to a project, then discuss compatibility and availability with the team before any order is confirmed.",
-      overviewTitle: "Equipment considered for the project",
+        "We help identify and source equipment and accessories for pools, sauna and steam rooms, spas, fountains and outdoor works. Product requirements are considered against the installation’s specifications, system compatibility and availability.",
+      overviewTitle: "The right component for the installation",
       overview:
-        "Enquiries can be organized by category, including pumps, filtration, controls, lighting, heating, accessories and related spare parts for the company’s service areas.",
+        "We discuss the equipment type, existing system and required function before considering product or replacement options. Clear technical requirements and compatibility information help guide the choice for both new installations and existing facilities.",
       workTitle: "Categories to enquire about",
       work: [
         "Pumps, filtration and circulation systems",
@@ -635,7 +635,7 @@ export const serviceContent: Record<
       ],
       equipmentTitle: "Compatibility and availability",
       equipment:
-        "Specifications, compatibility and availability must be confirmed with the team for each request. No specific brands, inventory or specifications are assumed.",
+        "Brands, sizes, technical specifications, compatibility and availability are checked on enquiry. Specific stock and product models are not guaranteed before confirmation.",
     },
   },
 };

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans_Arabic, Manrope } from "next/font/google";
 import "./globals.css";
+import "./v2-design.css";
 
 const manrope = Manrope({
   variable: "--font-manrope",

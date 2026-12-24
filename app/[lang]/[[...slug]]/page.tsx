@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ChatOpenButton } from "@/app/components/chat-open-button";
 import { CareersForm } from "@/app/components/careers-form";
-import { HeroMedia } from "@/app/components/hero-media";
 import { ScrollRevealObserver } from "@/app/components/scroll-reveal-observer";
 import { SiteFrame } from "@/app/components/site";
 import {
@@ -86,7 +85,7 @@ export async function generateMetadata({
   const alternatePath = routeFor(lang === "ar" ? "en" : "ar", isCareers ? "careers" : currentSlug);
   const image = currentSlug
     ? serviceImages[currentSlug]
-    : "/images/hero/villa-pool-poster.webp";
+    : "/images/hero/desert-luxury.webp";
   const siteUrl = process.env.SITE_URL;
 
   return {
@@ -163,51 +162,50 @@ function HomePage({ lang }: { lang: Locale }) {
   return (
     <main id="main">
       <ScrollRevealObserver />
-      <section className="hero">
+      <section className="hero v2-cinematic-hero">
         <div className="hero-image">
-          <HeroMedia lang={lang} />
+          <Image src="/images/hero/desert-luxury.webp" alt="" fill priority sizes="100vw" className="v2-hero-visual" />
         </div>
         <div className="hero-shade" />
         <div className="hero-content page-width">
           <p className="eyebrow eyebrow-light">
-            <span className="eyebrow-rule" />
-            {content.eyebrow}
+            {isArabic ? "المياه · العافية · المساحات الخارجية" : "WATER · WELLNESS · OUTDOOR SPACES"}
           </p>
-          <h1>{content.headline}</h1>
-          <p className="hero-intro">{content.intro}</p>
-          <div className="hero-actions">
-            <Link className="button button-light" href="#contact">
-              {copy.contact}
+          <h1 className="cinematic-headline">
+            <span>{isArabic ? "مساحات تنبض بالماء" : "Spaces brought to life by water."}</span>{" "}
+            <span className="cinematic-headline-gold">{isArabic ? "وتصاميم تدوم." : "Designs that endure."}</span>
+          </h1>
+          <p className="hero-intro">{isArabic
+            ? "حلول متكاملة لتصميم وإنشاء وتجهيز وصيانة المسابح والسبا والحدائق والنوافير."
+            : "Complete solutions for the design, construction, equipment and care of pools, spas, gardens and fountains."}</p>
+          <div className="hero-actions cinematic-actions">
+            <Link className="button button-light cinematic-primary" href="#services">
+              {isArabic ? "اكتشف خدماتنا" : "Explore our services"}
               <span aria-hidden="true">↗</span>
             </Link>
-            <ChatOpenButton
-              className="text-link text-link-light"
-              label={copy.chatAssistant}
-            />
-            <Link className="text-link text-link-light" href="#services">
-              {copy.services}
-              <span aria-hidden="true">↓</span>
-            </Link>
-            <a
-              className="text-link text-link-light hero-whatsapp"
-              href={contactDetails.whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {copy.whatsapp}
-              <span aria-hidden="true">↗</span>
-            </a>
+            <Link className="button cinematic-outline" href="#contact">{copy.contact}</Link>
+            <div className="cinematic-secondary-actions">
+              <ChatOpenButton className="text-link text-link-light" label={copy.chatAssistant} />
+              <a className="text-link text-link-light hero-whatsapp" href={contactDetails.whatsappHref} target="_blank" rel="noopener noreferrer">{copy.whatsapp}</a>
+            </div>
           </div>
         </div>
-        <div className="hero-location" dir="ltr">
-          <span className="location-dot" />
-          RIYADH, SAUDI ARABIA
-        </div>
-        <div className="hero-bottom-line page-width">
-          <span>01 — 07</span>
-          <span>{copy.imageNote}</span>
+        <div className="cinematic-hero-footer">
+          <span className="cinematic-hero-note">{copy.imageNote}</span>
+          <Link href="#services" className="cinematic-scroll" aria-label={isArabic ? "انتقل إلى الخدمات" : "Scroll to services"}><span aria-hidden="true">↓</span></Link>
+          <span className="cinematic-location" dir="ltr">RIYADH · SAUDI ARABIA</span>
         </div>
       </section>
+
+      <div className="v2-editorial-ribbon" aria-label={isArabic ? "مجالات خدماتنا" : "Our disciplines"}>
+        <span>{isArabic ? "مسابح معمارية" : "ARCHITECTURAL POOLS"}</span>
+        <span aria-hidden="true">✦</span>
+        <span>{isArabic ? "عافية وسبا" : "WELLNESS & SPA"}</span>
+        <span aria-hidden="true">✦</span>
+        <span>{isArabic ? "مناظر طبيعية" : "LANDSCAPE DESIGN"}</span>
+        <span aria-hidden="true">✦</span>
+        <span>{isArabic ? "أنظمة مائية" : "WATER FEATURES"}</span>
+      </div>
 
       <section className="about-section section-pad" id="about">
         <div className="page-width about-grid">
@@ -250,12 +248,12 @@ function HomePage({ lang }: { lang: Locale }) {
             </div>
             <p className="section-intro">{content.servicesIntro}</p>
           </div>
-          <div className="service-grid">
+          <div className="service-grid cinematic-service-gallery">
             {serviceSlugs.map((slug, index) => {
               const service = serviceContent[lang][slug];
               return (
                 <Link
-                  className={`service-card service-card-${index + 1}`}
+                  className={`service-card cinematic-service-entry service-card-${index + 1}`}
                   href={routeFor(lang, slug)}
                   key={slug}
                   data-reveal="up"
@@ -265,17 +263,16 @@ function HomePage({ lang }: { lang: Locale }) {
                       src={serviceImages[slug]}
                       alt={service.alt}
                       lang={lang}
-                      sizes="(max-width: 720px) 100vw, (max-width: 980px) 50vw, 45vw"
+                      sizes="(max-width: 800px) 100vw, 50vw"
                     />
-                    <span className="service-card-shade" aria-hidden="true" />
-                    <span className="service-index">0{index + 1}</span>
-                    <div className="service-card-content">
+                  </div>
+                  <div className="service-card-content">
                       <h3>{serviceNames[lang][slug]}</h3>
+                      <p className="desert-service-description">{service.description}</p>
                       <span className="service-card-link">
                         {copy.explore}
                         <span aria-hidden="true">↗</span>
                       </span>
-                    </div>
                   </div>
                 </Link>
               );
@@ -376,7 +373,6 @@ function HomePage({ lang }: { lang: Locale }) {
             </a>
           </div>
           <div className="rukn-materials-project-aside" data-reveal="up">
-            <span className="rukn-materials-ornament" aria-hidden="true">R / M</span>
             <p>{isArabic ? "من الرؤية إلى التنفيذ والعناية" : "From concept to delivery and ongoing care"}</p>
             <div className="rukn-materials-milestones">
               {(isArabic
@@ -415,25 +411,25 @@ function HomePage({ lang }: { lang: Locale }) {
       </section>
 
       <style>{`
-        .rukn-materials-projects { background: #101e34; color: #f6f3ed; scroll-margin-top: 110px; }
+        .rukn-materials-projects { background: var(--deep-brown); color: var(--limestone); scroll-margin-top: 110px; }
         .rukn-materials-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(40px, 8vw, 130px); align-items: center; }
         .rukn-materials-projects h2, .rukn-materials-catalogues h2 { font-size: clamp(2rem, 4.6vw, 4.75rem); line-height: 1.13; letter-spacing: -.035em; margin: 18px 0 24px; }
-        .rukn-materials-description { max-width: 650px; color: rgba(246,243,237,.78); font-size: clamp(1rem, 1.45vw, 1.17rem); line-height: 1.9; }
-        .rukn-materials-outline-link { display: inline-flex; align-items: center; gap: 28px; border-bottom: 1px solid #b8a078; color: #f6f3ed; text-decoration: none; padding: 14px 0; margin-top: 22px; font-weight: 600; }
-        .rukn-materials-outline-link span { color: #d1b883; }
-        .rukn-materials-project-aside { border: 1px solid rgba(246,243,237,.23); padding: clamp(24px, 3.4vw, 50px); background: rgba(255,255,255,.025); }
-        .rukn-materials-ornament { display: block; color: #b8a078; font-family: Georgia, serif; font-size: clamp(2.6rem, 6vw, 5.4rem); line-height: 1; letter-spacing: -.08em; }
-        .rukn-materials-project-aside > p { color: rgba(246,243,237,.83); line-height: 1.7; margin: 20px 0 28px; }
-        .rukn-materials-milestones { border-top: 1px solid rgba(246,243,237,.25); }
-        .rukn-materials-milestones > div { display: flex; gap: 24px; align-items: baseline; padding: 17px 0; border-bottom: 1px solid rgba(246,243,237,.16); }
-        .rukn-materials-milestones span { color: #c8ad79; font-size: .76rem; }
+        .rukn-materials-description { max-width: 650px; color: rgba(248,243,235,.78); font-size: clamp(1rem, 1.45vw, 1.17rem); line-height: 1.9; }
+        .rukn-materials-outline-link { display: inline-flex; align-items: center; gap: 28px; border-bottom: 1px solid var(--bronze); color: var(--limestone); text-decoration: none; padding: 14px 0; margin-top: 22px; font-weight: 600; }
+        .rukn-materials-outline-link span { color: var(--desert-sand); }
+        .rukn-materials-project-aside { border: 1px solid rgba(248,243,235,.23); padding: clamp(24px, 3.4vw, 50px); background: rgba(248,243,235,.025); }
+        .rukn-materials-ornament { display: block; color: var(--bronze); font-family: Georgia, serif; font-size: clamp(2.6rem, 6vw, 5.4rem); line-height: 1; letter-spacing: -.08em; }
+        .rukn-materials-project-aside > p { color: rgba(248,243,235,.83); line-height: 1.7; margin: 20px 0 28px; }
+        .rukn-materials-milestones { border-top: 1px solid rgba(248,243,235,.25); }
+        .rukn-materials-milestones > div { display: flex; gap: 24px; align-items: baseline; padding: 17px 0; border-bottom: 1px solid rgba(248,243,235,.16); }
+        .rukn-materials-milestones span { color: var(--bronze); font-size: .76rem; }
         .rukn-materials-milestones strong { font-size: 1rem; font-weight: 500; line-height: 1.5; }
-        .rukn-materials-catalogues { background: #f6f3ed; color: #101e34; scroll-margin-top: 110px; }
+        .rukn-materials-catalogues { background: var(--limestone); color: var(--deep-brown); scroll-margin-top: 110px; }
         .rukn-materials-catalogues-inner { display: flex; gap: 30px; align-items: end; justify-content: space-between; }
         .rukn-materials-catalogues-inner > div { max-width: 760px; }
-        .rukn-materials-catalogues-inner p:not(.eyebrow) { font-size: 1.08rem; line-height: 1.85; color: #545c66; }
-        .rukn-materials-cta { display: inline-flex; align-items: center; justify-content: space-between; gap: 32px; padding: 20px 24px; min-width: 270px; min-height: 62px; box-sizing: border-box; background: #101e34; color: #fff; text-decoration: none; font-weight: 600; }
-        .rukn-materials-cta:hover { background: #203954; }
+        .rukn-materials-catalogues-inner p:not(.eyebrow) { font-size: 1.08rem; line-height: 1.85; color: var(--deep-brown); }
+        .rukn-materials-cta { display: inline-flex; align-items: center; justify-content: space-between; gap: 32px; padding: 20px 24px; min-width: 270px; min-height: 62px; box-sizing: border-box; background: var(--deep-brown); color: var(--limestone); text-decoration: none; font-weight: 600; }
+        .rukn-materials-cta:hover { background: var(--deep-brown); }
         @media (max-width: 900px) {
           .rukn-materials-grid { grid-template-columns: 1fr; gap: 35px; }
           .rukn-materials-catalogues-inner { flex-direction: column; align-items: stretch; }
@@ -538,7 +534,7 @@ function CareersPage({ lang }: { lang: Locale }) {
   const isArabic = lang === "ar";
   return (
     <main id="main" className="careers-page" dir={isArabic ? "rtl" : "ltr"}>
-      <section className="section-pad" style={{ background: "#0b1735", color: "#fff" }}>
+      <section className="section-pad desert-careers-hero">
         <div className="page-width" style={{ paddingBlock: "clamp(35px, 6vw, 95px)" }}>
           <p className="eyebrow eyebrow-light">{isArabic ? "انضم إلى فريقنا" : "JOIN OUR TEAM"}</p>
           <h1 style={{ fontSize: "clamp(40px, 6vw, 80px)", lineHeight: 1.1, marginBlock: 22 }}>
@@ -551,7 +547,7 @@ function CareersPage({ lang }: { lang: Locale }) {
           </p>
         </div>
       </section>
-      <section className="section-pad" style={{ background: "#f6f3ed" }}>
+      <section className="section-pad desert-careers-body">
         <div className="page-width" style={{ maxWidth: 900 }}>
           <CareersForm lang={lang} />
         </div>
@@ -575,8 +571,8 @@ const serviceFeatures: Record<Locale, Record<ServiceSlug, ServiceFeature>> = {
   en: {
     "swimming-pools": {
       subtitle: "POOL ENGINEERING & WELLNESS",
-      headline: "Every detail. From waterline to water quality.",
-      lead: "A swimming pool requires more than an attractive finish. Planning brings together its dimensions, waterproofing, circulation, filtration and day-to-day care.",
+      headline: "A water space that belongs to the architecture.",
+      lead: "Whether for a private residence or a hospitality and leisure setting, pool design involves more than choosing a shape. Layout, water level, surface finishes and equipment access work together to create a coherent installation.",
       applicationsTitle: "Pool applications",
       applications: ["Private residential pools", "Hospitality and leisure pools", "Pool upgrades and refurbishment"],
       systemsTitle: "Systems & components to discuss",
@@ -585,8 +581,8 @@ const serviceFeatures: Record<Locale, Record<ServiceSlug, ServiceFeature>> = {
     },
     sauna: {
       subtitle: "HEAT, COMFORT & CONTROL",
-      headline: "Wellness spaces designed around the experience.",
-      lead: "Saunas and steam rooms are considered as complete environments, with coordinated heating, moisture management, interior materials, access and maintenance needs.",
+      headline: "Warmth, stillness and a space for restoration.",
+      lead: "The atmosphere begins with the room itself: appropriate interior materials, seating arrangements and the relationship between heating, ventilation and controls. We consider these elements together when planning each installation.",
       applicationsTitle: "Space planning",
       applications: ["Dry sauna spaces", "Steam and hammam-style rooms", "Private and hospitality wellness areas"],
       systemsTitle: "Systems & components to discuss",
@@ -595,8 +591,8 @@ const serviceFeatures: Record<Locale, Record<ServiceSlug, ServiceFeature>> = {
     },
     "jacuzzi-spa": {
       subtitle: "HYDROTHERAPY & SPA",
-      headline: "Water, movement and comfort in balance.",
-      lead: "A well-designed spa combines a comfortable bathing experience with thoughtful equipment access, circulation, jet placement and ongoing servicing.",
+      headline: "Thoughtful spaces for water and relaxation.",
+      lead: "Good spa planning balances the bathing experience with the equipment that supports it. We consider ease of access, water circulation, jet positioning and how the installation will be maintained over time.",
       applicationsTitle: "Spa applications",
       applications: ["Residential jacuzzi spaces", "Wellness and hospitality spa areas", "Existing spa improvements"],
       systemsTitle: "Systems & components to discuss",
@@ -605,8 +601,8 @@ const serviceFeatures: Record<Locale, Record<ServiceSlug, ServiceFeature>> = {
     },
     "water-fountains": {
       subtitle: "ARCHITECTURAL WATER FEATURES",
-      headline: "Water as a defining design element.",
-      lead: "From a quiet reflection feature to a prominent entrance fountain, water features unite architectural form, circulation, finishes, illumination and serviceability.",
+      headline: "When water becomes the defining detail.",
+      lead: "A fountain can act as the centrepiece of an entrance or as a quieter element in a courtyard. The form of the feature, pace of the water and its surroundings give the design its individual character.",
       applicationsTitle: "Design possibilities",
       applications: ["Contemporary entrance fountains", "Architectural waterfalls", "Courtyard and landscape water features"],
       systemsTitle: "Systems & components to discuss",
@@ -615,8 +611,8 @@ const serviceFeatures: Record<Locale, Record<ServiceSlug, ServiceFeature>> = {
     },
     landscaping: {
       subtitle: "OUTDOOR ENVIRONMENTS",
-      headline: "Outdoor spaces with purpose and character.",
-      lead: "Landscaping brings planting, movement, shade, lighting and hard surfaces together into a coherent exterior environment suited to the site and its use.",
+      headline: "Architecture and landscape in one composition.",
+      lead: "An outdoor space should offer more than planting alone. Thoughtful paths, shade, seating and a coherent planting arrangement contribute to an environment that suits how people use the site.",
       applicationsTitle: "Outdoor design elements",
       applications: ["Gardens and planted areas", "Paths, terraces and outdoor finishes", "Courtyards and leisure settings"],
       systemsTitle: "Systems & components to discuss",
@@ -625,8 +621,8 @@ const serviceFeatures: Record<Locale, Record<ServiceSlug, ServiceFeature>> = {
     },
     "maintenance-renovation": {
       subtitle: "LONG-TERM PERFORMANCE",
-      headline: "Care that protects the original investment.",
-      lead: "Existing pools and water facilities need clear fault assessment, scheduled upkeep and carefully scoped improvements to maintain performance and appearance.",
+      headline: "Renew the performance and character of your space.",
+      lead: "We focus on understanding the issue before discussing repairs or replacements. Reviewing the existing components and condition of the installation helps establish priorities and a clear maintenance or renovation scope.",
       applicationsTitle: "Maintenance priorities",
       applications: ["Inspections and condition reviews", "Cleaning and operational upkeep", "Repair and refurbishment planning"],
       systemsTitle: "Systems & components to discuss",
@@ -635,8 +631,8 @@ const serviceFeatures: Record<Locale, Record<ServiceSlug, ServiceFeature>> = {
     },
     "equipment-spare-parts": {
       subtitle: "TECHNICAL SUPPLY & SUPPORT",
-      headline: "The right components for the right system.",
-      lead: "Technical equipment is considered in the context of system compatibility, intended use, installation requirements and the availability of suitable replacements.",
+      headline: "Equipment selected with the system in mind.",
+      lead: "From pumps and filters to heating, controls and fittings, we discuss each category in relation to the particular installation. Selection depends on the equipment data, intended function and product availability.",
       applicationsTitle: "Product groups",
       applications: ["Pool and water-feature equipment", "Spa and wellness components", "Operational accessories and consumables"],
       systemsTitle: "Components to enquire about",
@@ -647,8 +643,8 @@ const serviceFeatures: Record<Locale, Record<ServiceSlug, ServiceFeature>> = {
   ar: {
     "swimming-pools": {
       subtitle: "هندسة المسابح والعناية بالمياه",
-      headline: "كل تفصيل مهم، من التصميم إلى جودة المياه.",
-      lead: "لا يقتصر المسبح على المظهر الجميل؛ بل يتطلب تخطيط الأبعاد والعزل المائي وتدوير المياه والترشيح ومتطلبات العناية المستمرة.",
+      headline: "مساحة مائية تُشكّل تفاصيل الحياة.",
+      lead: "سواء كان المسبح جزءاً من منزل أو مرفق للضيافة والترفيه، نولي اهتماماً لتوزيع المساحة ومنسوب المياه والتشطيبات وسهولة الوصول إلى المعدات. كل عنصر يكمل الآخر للوصول إلى حل متجانس مع الموقع.",
       applicationsTitle: "أنواع الاستخدام",
       applications: ["المسابح السكنية الخاصة", "مسابح الضيافة والترفيه", "تطوير المسابح القائمة وتجديدها"],
       systemsTitle: "الأنظمة والمكونات محل الدراسة",
@@ -657,8 +653,8 @@ const serviceFeatures: Record<Locale, Record<ServiceSlug, ServiceFeature>> = {
     },
     sauna: {
       subtitle: "الحرارة والراحة والتحكم",
-      headline: "مساحات استرخاء تُصمم حول تجربة المستخدم.",
-      lead: "نتعامل مع الساونا وحمامات البخار بوصفها بيئات متكاملة تشمل التدفئة والتحكم بالرطوبة والمواد الداخلية والدخول ومتطلبات الصيانة.",
+      headline: "دفء ينسجم مع هدوء المكان.",
+      lead: "تجربة الاسترخاء تبدأ من المساحة نفسها: مواد داخلية ملائمة، توزيع عملي للمقاعد، وتكامل بين التجهيزات والتهوية والتحكم. نراعي هذه التفاصيل عند اختيار الحل لكل موقع.",
       applicationsTitle: "تخطيط المساحات",
       applications: ["غرف الساونا الجافة", "غرف البخار والحمام", "مرافق الاستجمام الخاصة والفندقية"],
       systemsTitle: "الأنظمة والمكونات محل الدراسة",
@@ -667,8 +663,8 @@ const serviceFeatures: Record<Locale, Record<ServiceSlug, ServiceFeature>> = {
     },
     "jacuzzi-spa": {
       subtitle: "العلاج المائي والاستجمام",
-      headline: "توازن بين حركة المياه والراحة.",
-      lead: "تجمع المساحات المائية المريحة بين سهولة الاستخدام وإمكانية الوصول إلى المعدات وتدوير المياه وتوزيع النفاثات ومتطلبات الصيانة.",
+      headline: "تجربة استجمام تجمع الماء والراحة.",
+      lead: "نحوّل فكرة الاسترخاء إلى توزيع عملي للمساحة والتجهيزات، مع مراعاة حركة المياه والوصول إلى الحوض وإمكانية العناية بالمكونات على المدى الطويل.",
       applicationsTitle: "مجالات الاستخدام",
       applications: ["الجاكوزي السكني", "مناطق السبا في مرافق الضيافة", "تحديث مرافق السبا القائمة"],
       systemsTitle: "الأنظمة والمكونات محل الدراسة",
@@ -677,8 +673,8 @@ const serviceFeatures: Record<Locale, Record<ServiceSlug, ServiceFeature>> = {
     },
     "water-fountains": {
       subtitle: "العناصر المائية المعمارية",
-      headline: "حين تصبح المياه جزءاً من هوية المكان.",
-      lead: "من المسطحات المائية الهادئة إلى نوافير المداخل البارزة، تجمع العناصر المائية بين التكوين المعماري والتدوير والتشطيبات والإضاءة وسهولة الصيانة.",
+      headline: "حين تصنع حركة المياه حضور المكان.",
+      lead: "قد يكون العنصر المائي نقطة محورية للمداخل أو تفصيلاً هادئاً في الفناء. ننظر إلى تدفق الماء وإيقاعه والمشهد المحيط به، حتى ينسجم التصميم مع العمارة والاستخدام.",
       applicationsTitle: "خيارات التصميم",
       applications: ["نوافير المداخل المعاصرة", "الشلالات المعمارية", "العناصر المائية في الساحات والحدائق"],
       systemsTitle: "الأنظمة والمكونات محل الدراسة",
@@ -687,8 +683,8 @@ const serviceFeatures: Record<Locale, Record<ServiceSlug, ServiceFeature>> = {
     },
     landscaping: {
       subtitle: "تصميم البيئات الخارجية",
-      headline: "مساحات خارجية تجمع الجمال والوظيفة.",
-      lead: "يجمع تنسيق الحدائق بين النباتات والحركة والظل والإضاءة والأسطح الصلبة لتكوين بيئة خارجية متناسقة مع الموقع واستخدامه.",
+      headline: "الطبيعة والعمارة في مشهد واحد.",
+      lead: "تجمع الحديقة المدروسة بين الجمال والحركة والظل والخصوصية. نهتم بتكوين مساحات قابلة للاستخدام، لا مجرد إضافة النباتات، مع مراعاة ظروف المكان والاحتياجات التشغيلية.",
       applicationsTitle: "عناصر التصميم الخارجي",
       applications: ["الحدائق والمناطق المزروعة", "الممرات والجلسات والتشطيبات الخارجية", "الساحات ومرافق الاستجمام"],
       systemsTitle: "الأنظمة والمكونات محل الدراسة",
@@ -697,8 +693,8 @@ const serviceFeatures: Record<Locale, Record<ServiceSlug, ServiceFeature>> = {
     },
     "maintenance-renovation": {
       subtitle: "استدامة الأداء",
-      headline: "عناية تحافظ على قيمة المشروع.",
-      lead: "تحتاج المسابح والمرافق المائية القائمة إلى تقييم واضح للأعطال وعناية دورية وتجديدات مدروسة للحفاظ على الأداء والمظهر.",
+      headline: "تجديد مدروس يحافظ على قيمة المكان.",
+      lead: "نركّز على فهم سبب المشكلة قبل اقتراح الصيانة أو الاستبدال، مع مراجعة حالة المكونات والتجهيزات. يساعد ذلك على تحديد الأولويات ووضع نطاق واضح للعناية المطلوبة.",
       applicationsTitle: "أولويات الصيانة",
       applications: ["الفحص وتقييم الحالة", "التنظيف والعناية التشغيلية", "التخطيط للإصلاح والترميم"],
       systemsTitle: "الأنظمة والمكونات محل الدراسة",
@@ -707,8 +703,8 @@ const serviceFeatures: Record<Locale, Record<ServiceSlug, ServiceFeature>> = {
     },
     "equipment-spare-parts": {
       subtitle: "التوريد والدعم الفني",
-      headline: "المكوّن المناسب للنظام المناسب.",
-      lead: "يُختار التجهيز الفني وفق التوافق مع النظام والاستخدام المطلوب وشروط التركيب وتوفر البدائل المناسبة.",
+      headline: "تجهيزات تُختار بعناية لكل استخدام.",
+      lead: "من معدات التدوير والترشيح إلى التحكم والتسخين والملحقات، نناقش الفئات التي يحتاج إليها النظام القائم أو المشروع الجديد. يعتمد الاختيار النهائي على البيانات الفنية والتوفر.",
       applicationsTitle: "مجموعات المنتجات",
       applications: ["معدات المسابح والعناصر المائية", "مكونات السبا ومرافق الاستجمام", "الإكسسوارات والمستلزمات التشغيلية"],
       systemsTitle: "مكونات يمكن الاستفسار عنها",
@@ -736,8 +732,8 @@ const serviceDetailPhotos: Partial<Record<ServiceSlug, { src: string; en: string
   },
   "equipment-spare-parts": {
     src: "/images/services/water-heating-equipment.webp",
-    en: "Illustrative water heating equipment",
-    ar: "صورة توضيحية لمعدات تسخين المياه",
+    en: "Illustrative pool filtration equipment and spare parts",
+    ar: "صورة توضيحية لمعدات ترشيح المياه وقطع الغيار",
   },
 };
 
@@ -748,7 +744,7 @@ function ServicePage({ lang, slug }: { lang: Locale; slug: ServiceSlug }) {
   const isArabic = lang === "ar";
   const serviceNumber = String(serviceSlugs.indexOf(slug) + 1).padStart(2, "0");
   const relatedServices = relatedServiceSlugs[slug];
-  const detailPhoto = serviceDetailPhotos[slug];
+  const detailPhoto = serviceDetailPhotos[slug] ?? { src: serviceImages[slug], en: serviceContent.en[slug].alt, ar: serviceContent.ar[slug].alt };
   const variant = serviceSlugs.indexOf(slug) % 3;
 
   return (
@@ -769,7 +765,7 @@ function ServicePage({ lang, slug }: { lang: Locale; slug: ServiceSlug }) {
           <p>{service.introduction}</p>
           <Link className="button button-light" href={`/${lang}#contact`}>{copy.contact} <span aria-hidden="true">↗</span></Link>
         </div>
-        <span className="service-hero-number" dir="ltr" aria-hidden="true">{serviceNumber} <span>/ 07</span></span>
+        
         <span className="service-hero-disclaimer">{copy.imageNote}</span>
       </section>
 
@@ -781,7 +777,7 @@ function ServicePage({ lang, slug }: { lang: Locale; slug: ServiceSlug }) {
             <p>{feature.lead}</p>
           </div>
           <div className="rukn-service-story-aside">
-            <span className="rukn-service-aside-index" dir="ltr">{serviceNumber} — 07</span>
+            
             <p>{service.overview}</p>
             <p className="rukn-service-subnote">{feature.note}</p>
           </div>
@@ -793,7 +789,7 @@ function ServicePage({ lang, slug }: { lang: Locale; slug: ServiceSlug }) {
           <div className="rukn-applications-heading">
             <p className="eyebrow eyebrow-light">{serviceNames[lang][slug]}</p>
             <h2 id={`applications-${slug}`}>{feature.applicationsTitle}</h2>
-            <p>{isArabic ? "حلول تُختار وفق طبيعة الموقع واستخدامه." : "Options shaped around the site and how it will be used."}</p>
+            
           </div>
           <ol className="rukn-applications-list">
             {feature.applications.map((item, index) => (
@@ -808,9 +804,9 @@ function ServicePage({ lang, slug }: { lang: Locale; slug: ServiceSlug }) {
           <div className="rukn-delivery-heading">
             <div>
               <p className="eyebrow">{service.workTitle}</p>
-              <h2 id={`delivery-${slug}`}>{isArabic ? "الخدمات من التخطيط إلى العناية المستمرة" : "Complete support, beyond construction"}</h2>
+              <h2 id={`delivery-${slug}`}>{isArabic ? "ما نقدّمه" : "What we deliver"}</h2>
             </div>
-            <p>{isArabic ? "يشمل نطاق الخدمات التصميم والإنشاء والتوريد والتركيب والتشغيل والصيانة، بحسب متطلبات المشروع." : "Our scope considers design, construction, supply, installation, operation and maintenance, according to project requirements."}</p>
+            
           </div>
           <div className="rukn-delivery-grid">
             {service.work.map((item, index) => (
@@ -863,47 +859,47 @@ function ServicePage({ lang, slug }: { lang: Locale; slug: ServiceSlug }) {
         </div>
       </section>
       <style>{`
-        .rukn-service-editorial { --service-ink:#0d2033; --service-cream:#f6f3ed; --service-gold:#af9366; }
+        .rukn-service-editorial { --service-ink:var(--deep-brown); --service-cream:var(--limestone); --service-gold:var(--deep-brown); }
         .rukn-service-editorial h2 { text-wrap:balance; }
         .rukn-service-story { background:var(--service-cream); color:var(--service-ink); }
         .rukn-service-story-grid { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr); gap:clamp(28px,6vw,100px); align-items:end; }
         .rukn-service-story-lead h2 { font-size:clamp(2.25rem,5.1vw,5.3rem); line-height:1.1; letter-spacing:-.04em; margin:22px 0; }
-        .rukn-service-story-lead > p:last-child { font-size:clamp(1rem,1.45vw,1.25rem); line-height:1.85; max-width:700px; color:#465362; }
-        .rukn-service-story-aside { border-inline-start:2px solid var(--service-gold); padding-inline-start:25px; line-height:1.85; color:#39495a; }
+        .rukn-service-story-lead > p:last-child { font-size:clamp(1rem,1.45vw,1.25rem); line-height:1.85; max-width:700px; color:var(--deep-brown); }
+        .rukn-service-story-aside { border-inline-start:2px solid var(--service-gold); padding-inline-start:25px; line-height:1.85; color:var(--deep-brown); }
         .rukn-service-aside-index { color:var(--service-gold); font-size:.8rem; letter-spacing:.18em; }
         .rukn-service-subnote { font-size:.85rem; opacity:.75; }
-        .rukn-service-applications { background:var(--service-ink); color:white; }
+        .rukn-service-applications { background:var(--service-ink); color: var(--limestone); }
         .rukn-applications-layout { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(30px,7vw,110px); }
         .rukn-applications-heading h2 { font-size:clamp(2.1rem,4vw,4.5rem); line-height:1.12; margin:20px 0; }
         .rukn-applications-heading > p:last-child { opacity:.7; line-height:1.8; }
         .rukn-applications-list { list-style:none; padding:0; margin:0; }
-        .rukn-applications-list li { display:flex; align-items:center; gap:20px; padding:23px 0; border-bottom:1px solid #ffffff35; }
-        .rukn-applications-list li:first-child { border-top:1px solid #ffffff35; }
-        .rukn-applications-list li > span:first-child { color:#d0b27e; font-size:.82rem; }
+        .rukn-applications-list li { display:flex; align-items:center; gap:20px; padding:23px 0; border-bottom:1px solid #F8F3EB35; }
+        .rukn-applications-list li:first-child { border-top:1px solid #F8F3EB35; }
+        .rukn-applications-list li > span:first-child { color:var(--desert-sand); font-size:.82rem; }
         .rukn-applications-list strong { flex:1; font-weight:500; font-size:clamp(1rem,1.5vw,1.4rem); }
-        .rukn-applications-list li > span:last-child { color:#d0b27e; }
-        .rukn-service-delivery { background:#fff; }
+        .rukn-applications-list li > span:last-child { color:var(--desert-sand); }
+        .rukn-service-delivery { background:var(--limestone); }
         .rukn-delivery-heading { display:flex; align-items:end; justify-content:space-between; gap:35px; margin-bottom:42px; }
         .rukn-delivery-heading h2 { font-size:clamp(2rem,3.6vw,4rem); line-height:1.13; max-width:760px; margin-top:16px; }
-        .rukn-delivery-heading > p { max-width:365px; line-height:1.8; color:#627080; }
-        .rukn-delivery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:#d8dbdc; border:1px solid #d8dbdc; }
-        .rukn-delivery-item { background:#fff; padding:clamp(18px,2.5vw,36px); min-height:150px; }
+        .rukn-delivery-heading > p { max-width:365px; line-height:1.8; color:var(--deep-brown); }
+        .rukn-delivery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--desert-sand); border:1px solid var(--desert-sand); }
+        .rukn-delivery-item { background:var(--limestone); padding:clamp(18px,2.5vw,36px); min-height:150px; }
         .rukn-delivery-item > span { color:var(--service-gold); font-size:.8rem; }
         .rukn-delivery-item h3 { font-size:clamp(1rem,1.3vw,1.3rem); line-height:1.45; margin-top:20px; font-weight:600; }
         .rukn-service-technical { background:var(--service-cream); }
         .rukn-technical-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:clamp(30px,6vw,90px); align-items:center; }
         .rukn-technical-copy h2 { font-size:clamp(2rem,3.8vw,4rem); line-height:1.15; margin:18px 0; }
-        .rukn-technical-copy > p:not(.eyebrow) { line-height:1.85; color:#526171; }
+        .rukn-technical-copy > p:not(.eyebrow) { line-height:1.85; color:var(--deep-brown); }
         .rukn-technical-list { padding-inline-start:20px; margin:24px 0 30px; line-height:1.9; }
         .rukn-technical-list li { padding-inline-start:5px; margin:7px 0; }
         .rukn-technical-list li::marker { color:var(--service-gold); }
         .rukn-technical-visual { position:relative; min-height:380px; aspect-ratio:4/3; overflow:hidden; }
-        .rukn-technical-diagram { background:#12283e; color:#fff; min-height:400px; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; padding:clamp(25px,4vw,52px); overflow:hidden; }
-        .rukn-technical-diagram-mark { font-size:clamp(6rem,14vw,12rem); font-weight:300; line-height:.9; color:#d1b78d; letter-spacing:-.1em; }
+        .rukn-technical-diagram { background:var(--deep-brown); color:var(--limestone); min-height:400px; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; padding:clamp(25px,4vw,52px); overflow:hidden; }
+        .rukn-technical-diagram-mark { font-size:clamp(6rem,14vw,12rem); font-weight:300; line-height:.9; color:var(--desert-sand); letter-spacing:-.1em; }
         .rukn-technical-diagram > span:nth-child(2) { font-size:clamp(1.3rem,2.5vw,2.5rem); }
         .rukn-technical-diagram p { font-size:.9rem; opacity:.7; line-height:1.7; }
         .rukn-diagram-lines { width:100%; display:flex; gap:8px; }
-        .rukn-diagram-lines i { height:2px; background:#c4a97c; flex:1; opacity:.5; }
+        .rukn-diagram-lines i { height:2px; background:var(--bronze); flex:1; opacity:.5; }
         .rukn-service-variant-1 .rukn-service-story-grid { grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); }
         .rukn-service-variant-1 .rukn-service-story-lead { grid-column:2; grid-row:1; }
         .rukn-service-variant-1 .rukn-service-story-aside { grid-column:1; grid-row:1; }
@@ -941,7 +937,7 @@ export default async function LocalizedPage({
   }
 
   return (
-    <SiteFrame lang={lang} currentSlug={currentSlug}>
+    <SiteFrame lang={lang} currentSlug={currentSlug} isCareers={isCareers}>
       {isCareers ? <CareersPage lang={lang} /> : currentSlug ? <ServicePage lang={lang} slug={currentSlug} /> : <HomePage lang={lang} />}
     </SiteFrame>
   );

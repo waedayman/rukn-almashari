@@ -16,6 +16,7 @@ import { MobileNavigation } from "@/app/components/mobile-navigation";
 type SiteProps = {
   lang: Locale;
   currentSlug?: ServiceSlug;
+  isCareers?: boolean;
 };
 
 function serviceHref(lang: Locale, slug: ServiceSlug) {
@@ -26,7 +27,7 @@ function careersHref(lang: Locale) {
   return `/${lang}/careers`;
 }
 
-export function SiteHeader({ lang, currentSlug }: SiteProps) {
+export function SiteHeader({ lang, currentSlug, isCareers }: SiteProps) {
   const copy = labels[lang];
   const otherLang: Locale = lang === "ar" ? "en" : "ar";
   const homeHref = `/${lang}`;
@@ -46,11 +47,11 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
         >
           <span className="logo-art-frame brand-logo-frame">
             <Image
-              src="/images/rukn-logo.png"
+              src="/images/rukn-logo-brown.webp"
               alt={copy.company}
-              width={600}
-              height={554}
-              sizes="(max-width: 980px) 196px, (max-width: 1180px) 272px, 358px"
+              width={992}
+              height={1005}
+              sizes="(max-width: 980px) 62px, 84px"
               className="brand-logo"
             />
           </span>
@@ -59,7 +60,7 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
 
         <nav className="desktop-nav" aria-label={copy.navServices}>
           <Link
-            className={!currentSlug ? "nav-link active" : "nav-link"}
+            className={!currentSlug && !isCareers ? "nav-link active" : "nav-link"}
             href={homeHref}
           >
             {copy.home}
@@ -97,7 +98,7 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
             {cataloguesLabel}
           </Link>
 
-          <Link className="nav-link" href={careersHref(lang)}>
+          <Link className={isCareers ? "nav-link active" : "nav-link"} href={careersHref(lang)}>
             {careersLabel}
           </Link>
 
@@ -109,7 +110,7 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
         <div className="header-actions">
           <Link
             className="language-link"
-            href={`/${otherLang}${currentSlug ? `/${currentSlug}` : ""}`}
+            href={`/${otherLang}${isCareers ? "/careers" : currentSlug ? `/${currentSlug}` : ""}`}
             aria-label={copy.languageLabel}
             hrefLang={otherLang}
           >
@@ -126,7 +127,7 @@ export function SiteHeader({ lang, currentSlug }: SiteProps) {
           </a>
         </div>
 
-        <MobileNavigation lang={lang} currentSlug={currentSlug} />
+        <MobileNavigation lang={lang} currentSlug={currentSlug} isCareers={isCareers} />
       </div>
     </header>
   );
@@ -146,11 +147,11 @@ export function SiteFooter({ lang }: SiteProps) {
           <Link className="footer-brand" href={`/${lang}`}>
             <span className="logo-art-frame footer-logo-frame">
               <Image
-                src="/images/rukn-logo.png"
+                src="/images/rukn-logo-brown.webp"
                 alt={copy.company}
-                width={600}
-                height={554}
-                sizes="248px"
+                width={992}
+                height={1005}
+                sizes="116px"
                 className="footer-logo"
               />
             </span>
@@ -245,6 +246,7 @@ export function SiteFooter({ lang }: SiteProps) {
 export function SiteFrame({
   lang,
   currentSlug,
+  isCareers,
   children,
 }: SiteProps & { children: ReactNode }) {
   return (
@@ -259,7 +261,7 @@ export function SiteFrame({
           : "Skip to content"}
       </a>
 
-      <SiteHeader lang={lang} currentSlug={currentSlug} />
+      <SiteHeader lang={lang} currentSlug={currentSlug} isCareers={isCareers} />
 
       {children}
 

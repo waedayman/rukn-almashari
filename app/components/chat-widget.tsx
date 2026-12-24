@@ -8,6 +8,7 @@ type Message = {
   id: string;
   role: "user" | "assistant";
   content: string;
+  mode?: "gemini" | "guide";
 };
 
 const MAX_MESSAGE_LENGTH = 2_000;
@@ -25,8 +26,10 @@ function isChatErrorCode(value: unknown): value is ChatErrorCode {
       "CHAT_UNAVAILABLE",
       "MODEL_UNAVAILABLE",
       "MODEL_TIMEOUT",
+      "MODEL_PROVIDER_TIMEOUT",
       "MODEL_RATE_LIMITED",
       "MODEL_ERROR",
+      "MODEL_AUTH_ERROR",
       "EMPTY_RESPONSE",
       "INCOMPLETE_RESPONSE",
       "NETWORK_ERROR",
@@ -152,6 +155,7 @@ export function ChatWidget({
   const [availability, setAvailability] = useState<
     "unknown" | "available" | "unavailable"
   >("unknown");
+  const [mode, setMode] = useState<"gemini" | "guide">("gemini");
   const [messages, setMessages] = useState<Message[]>([
     createWelcome(lang, copy.welcome),
   ]);
@@ -177,7 +181,7 @@ export function ChatWidget({
 
     async function checkAvailability() {
       try {
-        const response = await fetch("/api/chat", { cache: "no-store" });
+        const response = await fetch("/api/chat", { cache: "no-store", signal: AbortSignal.timeout(6000) });
         const result: unknown = await response.json();
         const isAvailable =
           response.ok &&
@@ -185,7 +189,12 @@ export function ChatWidget({
           result !== null &&
           "available" in result &&
           result.available === true;
-        if (active) setAvailability(isAvailable ? "available" : "unavailable");
+        if (active) {
+          if (isAvailable && typeof result === "object" && result !== null && "mode" in result) {
+            setMode(result.mode === "guide" ? "guide" : "gemini");
+          }
+          setAvailability(isAvailable ? "available" : "unavailable");
+        }
       } catch {
         if (active) setAvailability("unavailable");
       }
@@ -206,8 +215,8 @@ export function ChatWidget({
   }, [isOpen, isSending, messages, errorCode]);
 
   useEffect(() => {
-    if (isOpen) inputRef.current?.focus();
-  }, [isOpen]);
+    if (isOpen && availability === "available") inputRef.current?.focus();
+  }, [isOpen, availability]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -230,14 +239,16 @@ export function ChatWidget({
     setErrorCode(null);
 
     try {
+      // Preserve complete turns and keep the serialized request within the server's 16KB bound.
+      let safeHistory = history.slice(-12).map(({ role, content }) => ({ role, content: content.slice(0, MAX_MESSAGE_LENGTH) }));
+      if (safeHistory[0]?.role === "assistant") safeHistory = safeHistory.slice(1);
+      if (safeHistory.at(-1)?.role === "user") safeHistory = safeHistory.slice(0, -1);
+      const body = () => JSON.stringify({ message, history: safeHistory, language: lang });
+      while (safeHistory.length && new TextEncoder().encode(body()).length > 15_500) safeHistory = safeHistory.slice(2);
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message,
-          history: history.map(({ role, content }) => ({ role, content })),
-          language: lang,
-        }),
+        body: body(),
         signal: AbortSignal.timeout(18_000),
       });
 
@@ -258,10 +269,13 @@ export function ChatWidget({
       }
 
       const reply = payload.reply.trim();
+      const replyMode = "mode" in payload && payload.mode === "guide" ? "guide" : "gemini";
+      setMode(replyMode);
       const assistantMessage: Message = {
         id: crypto.randomUUID(),
         role: "assistant",
         content: reply,
+        mode: replyMode,
       };
 
       setMessages((current) => {
@@ -292,9 +306,9 @@ export function ChatWidget({
     const message = draft.trim();
     if (!message || isSending || availability !== "available") return;
 
-    const history = messages.slice(1);
+    const history = messages.at(-1)?.role === "user" ? messages.slice(1, -1) : messages.slice(1);
     setMessages((current) => [
-      ...current,
+      current[0], ...history,
       { id: crypto.randomUUID(), role: "user", content: message },
     ]);
     setDraft("");
@@ -339,7 +353,7 @@ export function ChatWidget({
               <span className="chat-status-dot" aria-hidden="true" />
               <div>
                 <h2 id="chat-title">{copy.name}</h2>
-                <p>{copy.intro}</p>
+                <p>{mode === "guide" && availability === "available" ? copy.guideIntro : copy.intro}</p>
               </div>
             </div>
             <div className="chat-header-actions">
@@ -383,13 +397,16 @@ export function ChatWidget({
                 aria-label={copy.name}
                 aria-busy={isSending}
               >
+                {mode === "guide" && (
+                  <div className="chat-mode-note" role="status">{copy.guideNotice}</div>
+                )}
                 {messages.map((message) => (
                   <article
                     className={`chat-message chat-message-${message.role}`}
                     key={message.id}
                   >
                     <span className="chat-message-author">
-                      {message.role === "user" ? copy.you : copy.assistant}
+                      {message.role === "user" ? copy.you : message.mode === "guide" ? copy.guideName : copy.assistant}
                     </span>
                     <div className="chat-bubble">
                       {message.role === "assistant" ? (
@@ -418,7 +435,7 @@ export function ChatWidget({
                   </div>
                 )}
               </div>
-              <p className="chat-privacy">{copy.privacy}</p>
+              <p className="chat-privacy">{mode === "guide" ? copy.guidePrivacy : copy.privacy}</p>
               <form className="chat-composer" onSubmit={handleSubmit}>
                 <label className="sr-only" htmlFor="chat-message">
                   {copy.inputLabel}
@@ -464,15 +481,20 @@ export function ChatWidget({
                   ? copy.checking
                   : copy.unavailableTitle}
               </h3>
-              {availability === "unavailable" && <p>{copy.unavailableBody}</p>}
+              {availability === "unavailable" && (
+                <>
+                  <p>{copy.unavailableBody}</p>
+                  <button className="chat-reconnect" type="button" onClick={() => setAvailability("unknown")}>{copy.retry}</button>
+                </>
+              )}
               <div className="chat-contact-actions">
                 <a href={contactDetails.whatsappHref} target="_blank" rel="noreferrer">
                   {copy.whatsapp}
-                  <span dir="ltr">+966 50 260 0068</span>
+                  <span dir="ltr">{contactDetails.whatsapp}</span>
                 </a>
                 <a href={contactDetails.phoneHref}>
                   {copy.call}
-                  <span dir="ltr">+966 50 260 0068</span>
+                  <span dir="ltr">{contactDetails.phone}</span>
                 </a>
                 <a href={contactDetails.emailHref}>
                   {copy.email}
@@ -489,7 +511,10 @@ export function ChatWidget({
         id="chat-launcher"
         className="chat-launcher"
         type="button"
-        onClick={() => setIsOpen((open) => !open)}
+        onClick={() => {
+          if (!isOpen && availability === "unavailable") setAvailability("unknown");
+          setIsOpen((open) => !open);
+        }}
         aria-label={isOpen ? copy.close : copy.launcher}
         aria-expanded={isOpen}
         aria-controls="chat-panel"
